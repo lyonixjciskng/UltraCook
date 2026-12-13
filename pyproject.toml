@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maf11-harness"
+version = "11.0.0rc1"
+description = "Portable MAF 11 team graph and AIOPS-100 artifact verification for Codex workflows"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["jsonschema>=4.18,<5"]
+license = {file = "LICENSE"}
+
+[project.scripts]
+maf11 = "maf11.__main__:main"
+aiops = "aiops100.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+aiops100 = ["resources/common/*.json", "resources/en/*.md", "resources/ru/*.md", "resources/en/.aiops/*", "resources/ru/.aiops/*", "resources/en/.aiops/**/*", "resources/ru/.aiops/**/*", "resources/en/.agents/skills/*/SKILL.md", "resources/ru/.agents/skills/*/SKILL.md"]

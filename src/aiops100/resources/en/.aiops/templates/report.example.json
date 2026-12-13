@@ -1,0 +1,23 @@
+{
+  "task_id": "EXAMPLE-001",
+  "status": "UNVERIFIED",
+  "criteria": [
+    {
+      "criterion": "Example criterion (not a real task)",
+      "result": "NOT RUN",
+      "evidence": "Illustrative record only; no execution claimed."
+    }
+  ],
+  "checks": [
+    {
+      "name": "Example check",
+      "result": "NOT RUN",
+      "evidence": "Not executed; template example."
+    }
+  ],
+  "changes": [],
+  "limitations": [
+    "No real execution."
+  ],
+  "assumptions": []
+}

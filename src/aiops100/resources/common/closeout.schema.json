@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIOPS acceptance bindings (no authenticity claim)",
+  "$defs": {
+    "pin": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "who": {
+      "type": "string",
+      "pattern": "^(?:/[A-Za-z0-9]|[A-Za-z0-9])[A-Za-z0-9._:/-]{0,178}$"
+    },
+    "labels": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 80,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 900,
+        "pattern": "\\S"
+      }
+    },
+    "contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "task_id",
+        "revision",
+        "executor",
+        "criteria",
+        "checks",
+        "artifacts"
+      ],
+      "properties": {
+        "schema": {
+          "const": "aiops-task-contract/1"
+        },
+        "task_id": {
+          "$ref": "#/$defs/who"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "executor": {
+          "$ref": "#/$defs/who"
+        },
+        "criteria": {
+          "$ref": "#/$defs/labels"
+        },
+        "checks": {
+          "$ref": "#/$defs/labels"
+        },
+        "artifacts": {
+          "type": "array",
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          }
+        }
+      }
+    },
+    "closeout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "revision",
+        "contract_sha256",
+        "executor",
+        "report",
+        "artifacts"
+      ],
+      "properties": {
+        "schema": {
+          "const": "aiops-closeout/1"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "contract_sha256": {
+          "$ref": "#/$defs/pin"
+        },
+        "executor": {
+          "$ref": "#/$defs/who"
+        },
+        "report": {
+          "type": "object"
+        },
+        "artifacts": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "sha256": {
+                "$ref": "#/$defs/pin"
+              }
+            }
+          }
+        }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "task_id",
+        "revision",
+        "reviewer",
+        "contract_sha256",
+        "closeout_sha256",
+        "decision"
+      ],
+      "properties": {
+        "schema": {
+          "const": "aiops-independent-review/1"
+        },
+        "task_id": {
+          "$ref": "#/$defs/who"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "reviewer": {
+          "$ref": "#/$defs/who"
+        },
+        "contract_sha256": {
+          "$ref": "#/$defs/pin"
+        },
+        "closeout_sha256": {
+          "$ref": "#/$defs/pin"
+        },
+        "decision": {
+          "enum": [
+            "PASS",
+            "REVISE",
+            "REJECT",
+            "UNKNOWN"
+          ]
+        }
+      }
+    }
+  }
+}

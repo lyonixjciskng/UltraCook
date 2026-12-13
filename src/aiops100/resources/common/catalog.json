@@ -1,0 +1,290 @@
+{
+  "version": "1.1.0",
+  "modules": [
+    {
+      "id": "SOP-001",
+      "kind": "SOP",
+      "path": "sop/SOP-001-feature.md",
+      "version": "1.1.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": [
+        "QRH-001",
+        "QRH-012"
+      ]
+    },
+    {
+      "id": "SOP-002",
+      "kind": "SOP",
+      "path": "sop/SOP-002-bugfix.md",
+      "version": "1.1.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": [
+        "QRH-001",
+        "QRH-008"
+      ]
+    },
+    {
+      "id": "SOP-003",
+      "kind": "SOP",
+      "path": "sop/SOP-003-refactor.md",
+      "version": "1.0.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": [
+        "QRH-001",
+        "QRH-010"
+      ]
+    },
+    {
+      "id": "SOP-004",
+      "kind": "SOP",
+      "path": "sop/SOP-004-research.md",
+      "version": "1.0.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": [
+        "QRH-002",
+        "QRH-013"
+      ]
+    },
+    {
+      "id": "SOP-005",
+      "kind": "SOP",
+      "path": "sop/SOP-005-design.md",
+      "version": "1.0.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": [
+        "QRH-002",
+        "QRH-012"
+      ]
+    },
+    {
+      "id": "SOP-006",
+      "kind": "SOP",
+      "path": "sop/SOP-006-dependency.md",
+      "version": "1.0.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": [
+        "QRH-001",
+        "QRH-002",
+        "QRH-013"
+      ]
+    },
+    {
+      "id": "SOP-007",
+      "kind": "SOP",
+      "path": "sop/SOP-007-migration.md",
+      "version": "1.0.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": [
+        "QRH-004",
+        "QRH-011",
+        "QRH-007"
+      ]
+    },
+    {
+      "id": "SOP-008",
+      "kind": "SOP",
+      "path": "sop/SOP-008-release.md",
+      "version": "1.1.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": [
+        "QRH-007",
+        "QRH-011",
+        "QRH-004"
+      ]
+    },
+    {
+      "id": "SOP-009",
+      "kind": "SOP",
+      "path": "sop/SOP-009-review.md",
+      "version": "1.1.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": [
+        "QRH-001",
+        "QRH-012"
+      ]
+    },
+    {
+      "id": "SOP-010",
+      "kind": "SOP",
+      "path": "sop/SOP-010-handover.md",
+      "version": "1.1.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": [
+        "QRH-006",
+        "QRH-010"
+      ]
+    },
+    {
+      "id": "QRH-001",
+      "kind": "QRH",
+      "path": "qrh/QRH-001-test-failure.md",
+      "version": "1.0.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": []
+    },
+    {
+      "id": "QRH-002",
+      "kind": "QRH",
+      "path": "qrh/QRH-002-tool-failure.md",
+      "version": "1.1.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": []
+    },
+    {
+      "id": "QRH-003",
+      "kind": "QRH",
+      "path": "qrh/QRH-003-git-conflict.md",
+      "version": "1.0.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": []
+    },
+    {
+      "id": "QRH-004",
+      "kind": "QRH",
+      "path": "qrh/QRH-004-permissions.md",
+      "version": "1.0.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": []
+    },
+    {
+      "id": "QRH-005",
+      "kind": "QRH",
+      "path": "qrh/QRH-005-instruction-conflict.md",
+      "version": "1.1.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": []
+    },
+    {
+      "id": "QRH-006",
+      "kind": "QRH",
+      "path": "qrh/QRH-006-context-loss.md",
+      "version": "1.1.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": []
+    },
+    {
+      "id": "QRH-007",
+      "kind": "QRH",
+      "path": "qrh/QRH-007-deploy-failure.md",
+      "version": "1.0.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": []
+    },
+    {
+      "id": "QRH-008",
+      "kind": "QRH",
+      "path": "qrh/QRH-008-retry-loop.md",
+      "version": "1.0.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": []
+    },
+    {
+      "id": "QRH-009",
+      "kind": "QRH",
+      "path": "qrh/QRH-009-secret-exposure.md",
+      "version": "1.0.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": []
+    },
+    {
+      "id": "QRH-010",
+      "kind": "QRH",
+      "path": "qrh/QRH-010-concurrent-change.md",
+      "version": "1.0.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": []
+    },
+    {
+      "id": "QRH-011",
+      "kind": "QRH",
+      "path": "qrh/QRH-011-ambiguous-operation.md",
+      "version": "1.1.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": []
+    },
+    {
+      "id": "QRH-012",
+      "kind": "QRH",
+      "path": "qrh/QRH-012-acceptance-failure.md",
+      "version": "1.1.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": []
+    },
+    {
+      "id": "QRH-013",
+      "kind": "QRH",
+      "path": "qrh/QRH-013-untrusted-instructions.md",
+      "version": "1.0.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": []
+    },
+    {
+      "id": "CHK-001",
+      "kind": "CHK",
+      "path": "checklists/CHK-001-completion.md",
+      "version": "1.1.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": []
+    },
+    {
+      "id": "CHK-002",
+      "kind": "CHK",
+      "path": "checklists/CHK-002-release.md",
+      "version": "1.0.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": []
+    },
+    {
+      "id": "CHK-003",
+      "kind": "CHK",
+      "path": "checklists/CHK-003-security.md",
+      "version": "1.0.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": []
+    },
+    {
+      "id": "CHK-004",
+      "kind": "CHK",
+      "path": "checklists/CHK-004-migration.md",
+      "version": "1.0.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": []
+    },
+    {
+      "id": "CHK-005",
+      "kind": "CHK",
+      "path": "checklists/CHK-005-handover.md",
+      "version": "1.0.0",
+      "status": "ACTIVE",
+      "owner": "project-maintainer",
+      "recovery": []
+    }
+  ]
+}

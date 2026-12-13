@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="312" viewBox="0 0 1200 312" role="img" aria-labelledby="title detail">
+  <title id="title">MAF 11 · Codex Harness</title>
+  <desc id="detail">The English count is corrected from 58 to 62. The Russian branch keeps its original count of 62. The lead combines both into a CSV.</desc>
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#35414a"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="312" rx="18" fill="#10191f"/>
+  <rect x="456" y="12" width="728" height="288" fill="url(#grid)" opacity=".8"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g fill="#72efc7">
+      <rect x="48" y="42" width="15" height="15" rx="3"/>
+      <rect x="69" y="42" width="15" height="15" rx="3" opacity=".58"/>
+      <rect x="90" y="42" width="15" height="15" rx="3" opacity=".25"/>
+    </g>
+    <text x="46" y="153" fill="#f3f6f7" font-size="96" font-weight="700" letter-spacing="-5">MAF <tspan fill="#72efc7">11</tspan></text>
+    <text x="50" y="201" fill="#f3f6f7" font-size="34" font-weight="400">Codex Harness</text>
+    <text x="50" y="264" font-size="19" font-weight="bold" fill="#afbec8">GPT-6.3 Astra <tspan fill="#647985">  /  </tspan> AIOPS-100</text>
+    <g font-weight="bold" font-size="15" letter-spacing="2" fill="#a5b8c2" text-anchor="middle">
+      <text x="647" y="54">PARALLEL</text>
+      <text x="866" y="54">REPAIR</text>
+      <text x="1088" y="54">LEAD</text>
+    </g>
+    <g stroke-width="3" fill="none">
+      <path d="M491 163 H502 Q520 163 520 145 V125 Q520 107 538 107 H558 M502 163 Q520 163 520 181 V201 Q520 219 538 219 H558" stroke="#758e9b"/>
+      <path d="M735 107 H784" stroke="#ffbf7e" stroke-dasharray="6 6"/>
+      <path d="M948 107 H973 Q991 107 991 125 V145 Q991 163 1009 163 H1034 M735 219 H973 Q991 219 991 201 V181 Q991 163 1009 163" stroke="#66c9ac"/>
+    </g>
+    <circle cx="491" cy="163" r="7" fill="#d0dbe0"/>
+    <g stroke-width="2">
+      <rect x="558" y="73" width="177" height="68" rx="11" fill="#2b2520" stroke="#ae8053"/>
+      <rect x="558" y="185" width="177" height="68" rx="11" fill="#112d2b" stroke="#3b8473"/>
+      <rect x="784" y="73" width="164" height="68" rx="11" fill="#112d2b" stroke="#3b8473"/>
+    </g>
+    <g font-size="24" font-weight="bold" fill="#afbec8">
+      <text x="587" y="115">EN</text>
+      <text x="587" y="227">RU</text>
+      <text x="806" y="115">EN</text>
+    </g>
+    <g font-size="33" font-weight="bold" fill="#72efc7">
+      <text x="665" y="119" fill="#ffbf7e">58</text>
+      <text x="665" y="231">62</text>
+      <text x="886" y="119">62</text>
+    </g>
+    <rect x="1034" y="129" width="109" height="68" rx="11" fill="#72efc7"/>
+    <text x="1088" y="172" text-anchor="middle" fill="#112923" font-weight="bold" font-size="25">CSV</text>
+  </g>
+</svg>
