@@ -1,4 +1,4 @@
-![Ultra Cook · Two independent counts. Only the stale one runs again.](docs/flow.svg)
+![/Ultra Cook · A decision matrix for every step. Self-directed. Self-improving. Built without Claude.](docs/flow.svg)
 
 # Ultra Cook
 
@@ -42,9 +42,15 @@ The name stuck.
 
 ## What ships here
 
-Ultra Cook is the portable core of MAF 11, a modular system built for work in Codex. The lead can handle a simple task alone. For a larger job, a decision matrix picks a team and assigns each specialist a role, a model profile, a skill and a tool. Past outcomes can inform the next choice.
+Ultra Cook is the portable core of MAF 11, a modular system for Codex. The diagram shows the full workflow. For each step the matrix considers **who should act, what they need to see and how the work will be checked**. It can leave a simple job with the lead or split a larger job across specialists.
 
 [Русский](README.ru.md) · [Twelve milestones](docs/history.md) · [Field notes](docs/field-notes.md) · [Connect a host](docs/host.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
+
+![The matrix selects a workflow, team, model, reasoning effort, context, skills, tools, checks and review. Prior outcomes inform future choices.](docs/matrix.svg)
+
+The [portable graph](src/maf11/graph.py) chooses roles, model and reasoning profiles, inputs, skills, tools and corrective actions from the options the host allows. For example, a source check can start with documents. A correction can prioritize the earlier finding and the requested fix. The [host](docs/host.md) connects actual workers, supplies the workflow and enforces independent acceptance.
+
+The [memory module](src/maf11/memory.py) records how choices worked out on comparable tasks. A selector can use that evidence next time without retraining the model.
 
 ## What happens on a real task
 
@@ -104,19 +110,6 @@ Try a lost response with `python -m maf11 --case timeout --journal .ultra-cook-l
 The [journal](src/maf11/journal.py) is a reusable callback adapter. The example rebuilds the temporary CSV and checks it on every successful run. Approval stays with a separate reviewer. See [how to use this in your own host](docs/host.md).
 
 ## What a maintainer controls
-
-```mermaid
-flowchart LR
-  A[Lead freezes checks] --> B[Source check]
-  A --> C[Logic check]
-  B --> D{Review each branch}
-  C --> D
-  D -->|Missing evidence| B
-  D -->|Ready| E[Lead writes artifact]
-  E --> F[Independent review]
-  F --> G[AIOPS-100 verifies hashes]
-  D -->|Unconfirmed| H[Return to lead]
-```
 
 - **[Team graph](src/maf11/graph.py)** chooses roles, routes context and collects structured findings. It allows up to two correction rounds. A lost response stops automatic reissue.
 - **[Project history](src/maf11/memory.py)** compares assessed choices for the same project and task family. The [stores](src/maf11/storage.py) support memory and SQLite. A corrected result retains the original defect.

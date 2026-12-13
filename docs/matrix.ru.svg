@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="796" viewBox="0 0 1240 796" role="img" aria-labelledby="heading desc">
+<title id="heading">Как работает матрица</title>
+<desc id="desc">Процесс и координация. Команда, роли и исполнители. Модель и уровень рассуждения. Контекст. Задача, критерии, источники,. результаты прошлых шагов. Навыки и инструменты. Проверка, приёмка и доработка</desc>
+<rect width="1240" height="796" rx="22" fill="#0d0d11"/>
+<g font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<text x="36" y="67" font-size="38" font-weight="600" letter-spacing="-1" fill="#fbfaff">Как работает матрица</text>
+<text x="1204" y="64" text-anchor="end" font-family="Consolas, monospace" font-size="24" letter-spacing="1.5" fill="#b993ff">MAF 11</text>
+<g fill="none" stroke="#bbb9c8" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+<path d="M325 195H380 M369 184L380 195 369 206 M857 195H912 M901 184L912 195 901 206"/>
+<path d="M987 288V579 M976 568L987 579 998 568"/>
+<path d="M914 674H859 M870 663L859 674 870 685 M382 674H327 M338 663L327 674 338 685"/>
+</g>
+<g fill="none" stroke="#ae80ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-dasharray="6 8" d="M177 579V454Q177 433 198 433H380"/>
+<path d="M369 422L380 433 369 444"/>
+<path stroke-dasharray="6 8" d="M1139 579V290"/>
+<path d="M1128 301L1139 290 1150 301"/>
+</g>
+<g font-size="23" fill="#c6a9ff" text-anchor="middle">
+<text x="178" y="363">Прошлые оценки</text>
+<text x="178" y="393">влияют на выбор</text>
+<rect x="1067" y="411" width="144" height="45" fill="#0d0d11"/>
+<text x="1139" y="441">Доработка</text>
+<rect x="918" y="411" width="138" height="45" fill="#0d0d11"/>
+<text x="987" y="441" fill="#c6c5cf">Результат</text>
+</g>
+<g transform="translate(36 110)">
+ <rect width="282" height="170" rx="21" fill="#19191f" stroke="#3b3b44" stroke-width="2"/>
+ <path transform="translate(22 20) scale(1.48)" d="M3 4H21V17H11L6 21V17H3Z M7 9L10 11.5 7 14 M13 14H17" stroke="#c6c5cf" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="259" y="48" text-anchor="end" font-size="22" font-family="Consolas, monospace" fill="#a3a3b0">01</text>
+ <text x="22" y="101" font-size="30" font-weight="600" letter-spacing="-.8" fill="#faf9ff">Ведущий</text>
+<text x="22" y="140" font-size="23" fill="#c0c0cb">Ставит задачу</text>
+</g>
+<g transform="translate(390 110)">
+ <rect width="460" height="438" rx="21" fill="#211630" stroke="#9755ff" stroke-width="2"/>
+ <path transform="translate(22 20) scale(1.48)" d="M3 3H10V10H3Z M14 3H21V10H14Z M3 14H10V21H3Z M14 17.5H21 M17.5 14V21" stroke="#caadff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="437" y="48" text-anchor="end" font-size="22" font-family="Consolas, monospace" fill="#c298fe">02</text>
+ <text x="75" y="48" font-size="31" font-weight="600" letter-spacing="-.8" fill="#faf9ff">Матрица решений</text>
+<path d="M23 76H437 M23 217H437 M23 347H437" stroke="#59446f" stroke-width="1.5"/>
+<circle cx="29" cy="105" r="4" fill="#b98dfc"/>
+<text x="49" y="113" font-size="25" font-weight="400" fill="#f1eafa">Процесс и координация</text>
+<circle cx="29" cy="146" r="4" fill="#b98dfc"/>
+<text x="49" y="154" font-size="25" font-weight="400" fill="#f1eafa">Команда, роли и исполнители</text>
+<circle cx="29" cy="187" r="4" fill="#b98dfc"/>
+<text x="49" y="195" font-size="25" font-weight="400" fill="#f1eafa">Модель и уровень рассуждения</text>
+<circle cx="29" cy="246" r="4" fill="#b98dfc"/>
+<text x="49" y="254" font-size="25" font-weight="600" fill="#d3baff">Контекст</text>
+<text x="49" y="290" font-size="22" font-weight="400" fill="#c7b9d8">Задача, критерии, источники,</text>
+<text x="49" y="320" font-size="22" font-weight="400" fill="#c7b9d8">результаты прошлых шагов</text>
+<circle cx="29" cy="377" r="4" fill="#b98dfc"/>
+<text x="49" y="385" font-size="25" font-weight="400" fill="#f1eafa">Навыки и инструменты</text>
+<circle cx="29" cy="413" r="4" fill="#b98dfc"/>
+<text x="49" y="421" font-size="25" font-weight="400" fill="#f1eafa">Проверка, приёмка и доработка</text>
+</g>
+<g transform="translate(922 110)">
+ <rect width="282" height="170" rx="21" fill="#19191f" stroke="#3b3b44" stroke-width="2"/>
+ <path transform="translate(22 20) scale(1.48)" d="M3 19V17C3 14 6 13 9 13S15 14 15 17V19 M5 7.5A4 4 0 1 0 13 7.5A4 4 0 1 0 5 7.5 M16 4Q22 8 16 11 M17 13Q22 14 21 19" stroke="#c6c5cf" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="259" y="48" text-anchor="end" font-size="22" font-family="Consolas, monospace" fill="#a3a3b0">03</text>
+ <text x="22" y="101" font-size="30" font-weight="600" letter-spacing="-.8" fill="#faf9ff">Исполнители</text>
+<text x="22" y="140" font-size="23" fill="#c0c0cb">Выполняют шаг</text>
+</g>
+<g transform="translate(922 589)">
+ <rect width="282" height="170" rx="21" fill="#19191f" stroke="#3b3b44" stroke-width="2"/>
+ <path transform="translate(22 20) scale(1.48)" d="M18 10.5A7.5 7.5 0 1 1 3 10.5A7.5 7.5 0 1 1 18 10.5 M16 16L22 22 M7 10L10 13 14 8" stroke="#c6c5cf" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="259" y="48" text-anchor="end" font-size="22" font-family="Consolas, monospace" fill="#a3a3b0">04</text>
+ <text x="22" y="101" font-size="30" font-weight="600" letter-spacing="-.8" fill="#faf9ff">Проверка</text>
+<text x="22" y="140" font-size="23" fill="#c0c0cb">Сверяет выводы</text>
+</g>
+<g transform="translate(390 589)">
+ <rect width="460" height="170" rx="21" fill="#19191f" stroke="#3b3b44" stroke-width="2"/>
+ <path transform="translate(22 20) scale(1.48)" d="M4 4H16L20 8V20H4Z M15 4V9H20 M8 12H16 M8 16H13" stroke="#c6c5cf" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="437" y="48" text-anchor="end" font-size="22" font-family="Consolas, monospace" fill="#a3a3b0">05</text>
+ <text x="22" y="101" font-size="30" font-weight="600" letter-spacing="-.8" fill="#faf9ff">Ведущий</text>
+<text x="22" y="140" font-size="23" fill="#c0c0cb">Собирает итоговый результат</text>
+</g>
+<g transform="translate(36 589)">
+ <rect width="282" height="170" rx="21" fill="#19191f" stroke="#3b3b44" stroke-width="2"/>
+ <path transform="translate(22 20) scale(1.48)" d="M12 2L21 6V11Q21 18 12 22Q3 18 3 11V6Z M8 12L11 15 16 9" stroke="#c6c5cf" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="259" y="48" text-anchor="end" font-size="22" font-family="Consolas, monospace" fill="#a3a3b0">06</text>
+ <text x="22" y="101" font-size="30" font-weight="600" letter-spacing="-.8" fill="#faf9ff">Приёмка</text>
+<text x="22" y="140" font-size="23" fill="#c0c0cb">Проверяет итог</text>
+</g>
+</g></svg>
