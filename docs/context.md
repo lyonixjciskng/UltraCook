@@ -1,6 +1,6 @@
 # Which context belongs in the next step?
 
-The experiment uses the [same two catalogs](../src/aiops100/resources) and asks for the IDs introduced in version 1.1.0. It compares records for equality by ID and version across languages. It does not judge the translations.
+The experiment uses the [English](../src/aiops100/resources/en/.aiops/rules.json) and [Russian](../src/aiops100/resources/ru/.aiops/rules.json) catalogs and asks for the IDs introduced in version 1.1.0. It compares records for equality by ID and version across languages. It does not judge the translations.
 
 ## Inspect the boundary
 
