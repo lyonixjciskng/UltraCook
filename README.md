@@ -2,19 +2,27 @@
 
 # Ultra Cook
 
-**I want to hand off a task and get on with my day.**
+I started using AI in September, and this is how I thought it worked.
 
-I got tired of checking back, correcting the agent and finding that the job was still only half done.
+**Describe the idea well = get a good result.**
 
-I got into AI in September. Back then I’d give GPT-6 Astra a task in Ultra mode, watch it work incredibly hard, and still get a terrible result. Then I’d point it to one specific skill, ask again, and the result would be much better.
+In reality, I had to sit there the whole time keeping an eye on what the agent was doing. I had to pick the workflow and the skills for it, break the task down myself and split the work among subagents.
 
-I started sending it Reels about new tools. I’d have it watch each one and track down the skill if there was one. My collection kept growing. Then another task went badly. I checked which skill the agent had picked.
+I built my own pipeline and started pulling skills, tools and all kinds of shit out of Reels. I kept collecting them, hoping the agent would pick up these fucking amazing new tools whenever it needed them.
+
+Then I gave it another task, and the result wasn’t any better.
+
+So I went to see which skills the agent had picked. I’d specifically told it to choose the skills it needed from my very long list.
+
+And which one did it pick?
 
 **None.**
 
-Even when I explicitly asked it to choose a skill, it often tried to do everything itself. Around that time I came across decision models and thought, *why can’t one of those pick the skill?*
+Right around then, I came across models built for decision-making.
 
-That was the start of MAF.
+And I thought, *if the agent will do literally anything to avoid using these skills, why the fuck not have a separate model pick them before every task?*
+
+That’s how the first version of MAF came about. It was just **a list of skills and Jev**.
 
 <details>
 <summary>How one choice grew into a matrix</summary>
@@ -29,16 +37,18 @@ The idea is to move the individual routing decisions, execution details and revi
 
 </details>
 
-<details>
-<summary>Why Ultra Cook?</summary>
+### Why Ultra Cook?
 
-The name started as a joke. I’d seen the xQc *mega cook* meme, and I’m a big fan of Ultra reasoning. At some point I told Codex that mega cooking wasn’t enough anymore.
+The name started as a joke. I’d seen the xQc *“Start mega cooking”* meme, and I’m a big fan of Ultra reasoning mode. In the middle of working on the latest version of MAF, I typed this in the chat…
 
-> We need ultra cookin
+> Mega cooking isn't enough.<br>
+> **We need ultra cookin'.**
 
-The name stuck.
+You’re looking at the result.
 
-</details>
+I spent all three months yelling at the agents just like before, trying to get them to do their jobs.
+
+Now I can just type **“ultra cook”**.
 
 ## What ships here
 
@@ -135,7 +145,7 @@ python -m unittest discover -s tests -v
 
 Both languages ship with 62 rules, 10 standard procedures, 13 recovery guides, 5 checklists and 5 skills. See the [English integration guide](docs/guide.en.md), [Russian guide](docs/guide.ru.md) and [review protocol](docs/closeout.en.md).
 
-**Maintainer** · [@iovanenkko159-ux](https://github.com/iovanenkko159-ux) · [Release history](CHANGELOG.md) · [Security](SECURITY.md)
+**Maintainer** · [@lyonixjciskng](https://github.com/lyonixjciskng) · [Release history](CHANGELOG.md) · [Security](SECURITY.md)
 ## Next research step
 
 Can a live agent load a skill only when needed and release its instructions once the step is complete? The goal is to preserve the user’s constraints and verified findings while minimizing the instructions carried into each new step. A separate [local experiment](docs/context.md) compares input shapes. Whether this works inside a running Codex conversation, and how it affects quality and token use, remains open.
