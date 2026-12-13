@@ -117,9 +117,6 @@
 <g font-family="Inter, 'Segoe UI', Arial, sans-serif" text-anchor="middle">
  <text x="640" y="263" font-size="42" letter-spacing="-1.25" fill="#edeef3">A decision matrix for every step</text>
  <text x="640" y="316" font-size="31" fill="#c6acee" letter-spacing=".1">Self-directed. Self-improving.</text>
- <g transform="translate(640 381)">
-  <path d="M-225 0H-152 M152 0H225" stroke="#67557d" stroke-width="1.5"/>
-  <text x="0" y="8" fill="#d5d3df" font-family="Consolas, 'Liberation Mono', monospace" font-size="24" letter-spacing="0">Built without Claude</text>
- </g>
+ <text x="1250" y="416" text-anchor="end" fill="#83838c" font-size="17">* Built without Claude</text>
 </g>
 </svg>
