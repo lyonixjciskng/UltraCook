@@ -1,10 +1,12 @@
 """Exercise the MAF 11 graph on the two bundled AIOPS-100 rule catalogs."""
 import argparse
 import json
+import sqlite3
 from pathlib import Path
 import tempfile
 
 from . import graph, rc_bridge
+from .journal import Journal
 from aiops100.validation import RESOURCES, read_json, validate_bundle
 
 LANGUAGE = {"sources": "en", "logic": "ru"}
@@ -17,7 +19,11 @@ def select(name, axis, features, options, default):
     return {"choice": default}
 
 
-def inventory(case, folder):
+class Paused(Exception):
+    """The offline lead deliberately stops before authorizing a correction."""
+
+
+def inventory(case, folder, *, journal=None, pause=False):
     """Use a scratch directory. The caller must supply an empty directory."""
     if any(folder.iterdir()):
         raise ValueError("the demo needs an empty directory")
@@ -56,7 +62,13 @@ def inventory(case, folder):
                           limits="Only the bundled rules are counted.")
         return {"status": "returned", "text": json.dumps(result)}
 
-    report = graph.execute(spec, select, invoke)
+    def decide(name, *args):
+        if pause and name == "sources_0_repair":
+            raise Paused
+        return select(name, *args)
+
+    run = journal.execute if journal else graph.execute
+    report = run(spec, decide, invoke)
     if report["state"] != "ready":
         return report
     counts = {lang: int(report["branches"][role]["finding"]) for role, lang in LANGUAGE.items()}
@@ -74,11 +86,33 @@ def inventory(case, folder):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=["repair", "clean", "timeout"], default="repair")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--journal", type=Path, help="create a private run directory")
+    modes.add_argument("--resume", type=Path, help="reopen a saved run without creating a new one")
+    parser.add_argument("--pause", action="store_true", help="stop before the first correction")
     args = parser.parse_args(argv)
+    if args.pause and (not args.journal or args.case != "repair"):
+        parser.error("--pause requires --journal and the repair case")
     print("MAF 11  /  offline catalog check  /  no model calls")
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp).resolve()
-        report = inventory(args.case, folder)
+        journal = None
+        try:
+            if args.journal or args.resume:
+                catalogs = [read_json(RESOURCES / lang / ".aiops" / "rules.json")
+                            for lang in LANGUAGE.values()]
+                journal = Journal(args.journal or args.resume, dict(demo=1, case=args.case, catalogs=catalogs),
+                                  resume=bool(args.resume))
+            report = inventory(args.case, folder, journal=journal, pause=args.pause)
+        except Paused:
+            print("PAUSED  /  first review saved  /  correction pending")
+            return 0
+        except (OSError, sqlite3.Error, ValueError) as error:
+            print(f"NEEDS_LEAD  /  {error}  /  no closeout")
+            return 2
+        finally:
+            if journal:
+                print(f"callbacks  /  reused {len(journal.reused)}  /  started {len(journal.started)}")
         for node in report["records"]:
             detail = node["outcome"]
             if node["role"] in LANGUAGE and detail == "returned":
@@ -86,7 +120,8 @@ def main(argv=None):
             elif node["role"] == "quality" and detail == "returned":
                 issues = [i["role"] for i in node["output"] if i["issue"] != "none"]
                 detail = "revise " + ", ".join(issues) if issues else "counts agree"
-            print(f"{node['key']:14} {node['profile']:14} {detail}")
+            marker = "  [saved]" if journal and node["key"] in journal.reused else ""
+            print(f"{node['key']:14} {node['profile']:14} {detail}{marker}")
         if report["state"] != "ready":
             print("NEEDS_LEAD  /  no retry  /  no closeout")
             return 2
