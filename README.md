@@ -1,7 +1,5 @@
 ![/Ultra Cook · A decision matrix for every step. Self-directed. Self-improving. Built without Claude.](docs/ultra-cook.png)
 
-# Ultra Cook
-
 I started using AI in September, and this is how I thought it worked.
 
 **Describe the idea well = get a good result.**
