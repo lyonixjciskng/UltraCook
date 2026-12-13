@@ -2,6 +2,8 @@
 
 ## Ultra Cook · MAF 11 · 11.0.0rc1
 
+- Compare four [context strategies](docs/context.md) on the same catalogs. Inspect both stage inputs in the offline HTML report.
+
 - Extract the portable team graph and project history from the Codex host.
 - Include the pinned AIOPS-100 verifier, CLI and bilingual procedures.
 - Add an offline release inventory example with selective correction and timeout handling.

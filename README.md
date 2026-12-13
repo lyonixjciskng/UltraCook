@@ -1,19 +1,41 @@
-![Ultra Cook · MAF 11 for Codex. Only the English branch needs a recount.](docs/flow.svg)
+![Ultra Cook · Verification needs the rule IDs. Handover needs the finding.](docs/flow.svg)
 
 # Ultra Cook
 
-**A review stopped halfway through. Which work can you safely skip?**
+**Give each step the context it needs. Keep the goal and the evidence when the step ends.**
 
-Ultra Cook is a Python toolkit for maintainers building long-running Codex workflows. MAF 11 splits a review across specialists, saves returned findings and sends a correction to just the branch that missed something. AIOPS-100 checks that the file you deliver matches the revision a separate reviewer saw.
+Ultra Cook is a modular Python toolkit for long-running agent workflows. A lead sets the goal. The MAF 11 decision matrix chooses a role, a worker profile, a skill, a tool and an input for each step. The host supplies the actual workers and controls what they can do. Assessed outcomes can inform later choices.
 
 [Русский](README.ru.md) · [Project history](docs/history.md) · [Field notes](docs/field-notes.md) · [Host guide](docs/host.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
 
-## Try Persistent Ultra Cook
+## 01 · Change context between steps
 
-From the repository root in a fresh Python 3.12+ virtual environment, run these commands. The example uses the two catalogs shipped here. All workers are local functions. No API key or model access is required.
+Find the four rule IDs added to both the English and Russian catalogs. The first step needs the verification skill and the relevant records. The next step only needs the result, its source digest and the handover skill. The goal and required checks survive both steps.
+
+Use Python 3.12+ in a fresh virtual environment. From this repository, run
 
 ```sh
 python -m pip install .
+python -m maf11.context
+python examples/context_report.py report.html
+```
+
+Open `report.html` to switch strategies and inspect the actual input for each step. Everything runs locally after installation.
+
+| Strategy | Verification | Handover | Result |
+| --- | ---: | ---: | --- |
+| Both skills and both full catalogs at each step | 79,535 B | 79,687 B | Four matching IDs |
+| One skill per step, catalogs only at verification | 78,988 B | 908 B | Same four IDs |
+| Use prior local trials to select the fields | 5,133 B | 908 B | Same four IDs |
+| Send only counts | 795 B | Blocked | Cannot check IDs |
+
+These are serialized UTF-8 bytes from a deterministic Python exercise. The [experiment](docs/context.md) shows exactly what gets dropped. No model was timed or billed. The host builds fresh requests and cannot remove platform instructions or erase a prior call.
+
+## 02 · Resume a review with Persistent Ultra Cook
+
+Run these commands from the same directory. The workers are local functions. No API key is required.
+
+```sh
 python -m maf11 --journal .ultra-cook --pause
 python -m maf11 --resume .ultra-cook
 python -m maf11 --resume .ultra-cook
@@ -31,7 +53,7 @@ Try a lost response with `python -m maf11 --case timeout --journal .ultra-cook-l
 
 The [journal](src/maf11/journal.py) is a reusable callback adapter. The example rebuilds the temporary CSV and checks it on every successful run. Approval stays with a separate reviewer. See [how to use this in your own host](docs/host.md).
 
-## Reproduce a stale release note
+## 03 · Repair only the failed branch
 
 The first AIOPS-100 catalog contained **58** rules. Version 1.1 added **4**. A release note that still says “58” can pass a check against the old list. The example runs two local counters against the bundled English and Russian catalogs and deliberately gives one the old filter.
 
@@ -82,7 +104,7 @@ flowchart LR
 
 In [two real tasks](docs/field-notes.md), the maintainer's Codex host reran just the logic check in one case and returned restricted evidence to the lead in the other. A separate reviewer accepted both final outputs. Those trials covered the team graph. End-to-end recovery with a live Persistent lead remains an open test.
 
-The [development history](docs/history.md) traces the original project trial through MAF 11, including rollbacks and two incomplete snapshots. Our next goal is an open Codex host adapter that can reconcile a lost response by its original operation ID. A small reproducible interruption case would be especially useful.
+The [development history](docs/history.md) covers twelve local milestones, including two incomplete snapshots and a rollback. A next experiment is to compare answer quality and token usage across context strategies with the same model, tools and tasks.
 
 The portable distribution includes the graph, storage, verification CLI, English and Russian procedures, and [the offline example](src/maf11/__main__.py). The example uses deterministic Python functions. Model names in its trace show routing choices. A live Codex host provides its own authorized callbacks, permissions and reviewer. Machine configuration, private history and provider credentials stay outside this repository.
 

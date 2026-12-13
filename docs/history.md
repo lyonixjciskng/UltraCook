@@ -32,6 +32,6 @@ The first integration used Microsoft Agent Framework. The portable implementatio
 
 ## Check the idea yourself
 
-Run the [restart example](../README.md) or inspect the [process-exit regression test](../tests/test_journal.py). The [field notes](field-notes.md) describe two live maintenance trials and what they did and did not verify.
+Run the [examples](../README.md) or inspect the [process-exit regression test](../tests/test_journal.py). The [field notes](field-notes.md) describe two live maintenance trials and what they did and did not verify.
 
-The next milestone is a public host adapter that can reconcile a lost worker response with the original operation. A useful contribution is a small reproducible interruption case with expected and observed worker counts.
+The portable [context experiment](context.md) compares four ways to prepare inputs for two successive stages. A live evaluation of skill selection and task quality is a separate milestone.

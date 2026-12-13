@@ -1,49 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="312" viewBox="0 0 1200 312" role="img" aria-labelledby="title detail">
-  <title id="title">Ultra Cook · Persistent review with MAF 11</title>
-  <desc id="detail">The English count is corrected from 58 to 62. The Russian branch keeps its original count of 62. The lead combines both into a CSV.</desc>
-  <defs>
-    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="1" fill="#35414a"/>
-    </pattern>
-  </defs>
-  <rect width="1200" height="312" rx="18" fill="#10191f"/>
-  <rect x="456" y="12" width="728" height="288" fill="url(#grid)" opacity=".8"/>
+  <title id="title">Ultra Cook · Step by step context</title>
+  <desc id="detail">The verification step receives two sets of IDs and versions. Handover receives the result and a source digest. Both retain the original goal.</desc>
+  <defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#35414a"/></pattern></defs>
+  <rect width="1200" height="312" rx="18" fill="#0d2021"/>
+  <rect x="440" y="12" width="748" height="288" fill="url(#grid)"/>
   <g font-family="Arial, Helvetica, sans-serif">
-    <g fill="#72efc7">
-      <rect x="48" y="42" width="15" height="15" rx="3"/>
-      <rect x="69" y="42" width="15" height="15" rx="3" opacity=".58"/>
-      <rect x="90" y="42" width="15" height="15" rx="3" opacity=".25"/>
+    <text x="44" y="61" fill="#93fac8" font-size="18" font-weight="bold" letter-spacing="3">MAF 11   /   CONTEXT</text>
+    <text x="40" y="156" fill="#f3f6f7" font-size="79" font-weight="bold" letter-spacing="-4">Ultra <tspan fill="#93fac8">Cook</tspan></text>
+    <text x="44" y="210" fill="#d2dfdf" font-size="28">One goal. Fresh inputs.</text>
+    <text x="44" y="262" fill="#9abbb5" font-size="18">Offline demo   /   UTF-8 bytes</text>
+    <rect x="461" y="55" width="281" height="202" rx="16" stroke="#426660" stroke-width="1.5" fill="#193634"/>
+    <rect x="862" y="55" width="294" height="202" rx="16" fill="#93fac8"/>
+    <g fill="#eaf7f0">
+      <text x="487" y="97" fill="#93fac8" font-size="17" font-weight="bold" letter-spacing="2">01   VERIFY</text>
+      <text x="485" y="161" font-size="48" font-weight="bold">5,133 B</text>
+      <text x="487" y="204" font-size="21">IDs and versions</text>
+      <text x="487" y="232" font-size="18" fill="#b0d1cb">Verification skill</text>
     </g>
-    <text x="46" y="149" fill="#f3f6f7" font-size="79" font-weight="700" letter-spacing="-4">Ultra <tspan fill="#72efc7">Cook</tspan></text>
-    <text x="50" y="201" fill="#f3f6f7" font-size="29" font-weight="400">Persistent review for Codex</text>
-    <text x="50" y="264" font-size="19" font-weight="bold" fill="#afbec8">MAF 11 <tspan fill="#647985">  /  </tspan> AIOPS-100</text>
-    <g font-weight="bold" font-size="15" letter-spacing="2" fill="#a5b8c2" text-anchor="middle">
-      <text x="647" y="54">PARALLEL</text>
-      <text x="866" y="54">REPAIR</text>
-      <text x="1088" y="54">LEAD</text>
+    <path d="M759 156 H843 M829 142 L843 156 L829 170" stroke="#93fac8" stroke-width="3" fill="none"/>
+    <g fill="#112928">
+      <text x="890" y="97" font-size="17" font-weight="bold" letter-spacing="2">02   HANDOVER</text>
+      <text x="888" y="161" font-size="48" font-weight="bold">908 B</text>
+      <text x="890" y="204" font-size="21">Result and digest</text>
+      <text x="890" y="232" font-size="18">Handover skill</text>
     </g>
-    <g stroke-width="3" fill="none">
-      <path d="M491 163 H502 Q520 163 520 145 V125 Q520 107 538 107 H558 M502 163 Q520 163 520 181 V201 Q520 219 538 219 H558" stroke="#758e9b"/>
-      <path d="M735 107 H784" stroke="#ffbf7e" stroke-dasharray="6 6"/>
-      <path d="M948 107 H973 Q991 107 991 125 V145 Q991 163 1009 163 H1034 M735 219 H973 Q991 219 991 201 V181 Q991 163 1009 163" stroke="#66c9ac"/>
-    </g>
-    <circle cx="491" cy="163" r="7" fill="#d0dbe0"/>
-    <g stroke-width="2">
-      <rect x="558" y="73" width="177" height="68" rx="11" fill="#2b2520" stroke="#ae8053"/>
-      <rect x="558" y="185" width="177" height="68" rx="11" fill="#112d2b" stroke="#3b8473"/>
-      <rect x="784" y="73" width="164" height="68" rx="11" fill="#112d2b" stroke="#3b8473"/>
-    </g>
-    <g font-size="24" font-weight="bold" fill="#afbec8">
-      <text x="587" y="115">EN</text>
-      <text x="587" y="227">RU</text>
-      <text x="806" y="115">EN</text>
-    </g>
-    <g font-size="33" font-weight="bold" fill="#72efc7">
-      <text x="665" y="119" fill="#ffbf7e">58</text>
-      <text x="665" y="231">62</text>
-      <text x="886" y="119">62</text>
-    </g>
-    <rect x="1034" y="129" width="109" height="68" rx="11" fill="#72efc7"/>
-    <text x="1088" y="172" text-anchor="middle" fill="#112923" font-weight="bold" font-size="25">CSV</text>
   </g>
 </svg>
