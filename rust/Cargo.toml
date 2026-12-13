@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = [
+    "router",
+    "memory",
+    "context",
+    "experience",
+    "experiments",
+    "connectors",
+    "registry/task-projection",
+    "task-manager",
+    "reels/validator"
+]
+
+[profile.release]
+strip = true

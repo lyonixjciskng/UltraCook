@@ -1,0 +1,7 @@
+{
+  "schema": "memory-decision-response/1",
+  "request_sha256": "7bb16fa959b49f507ef2071558da44564bf8855a066689b444f4544aaefb4ec1",
+  "outcome": "select",
+  "candidate_id": "north-lab",
+  "rationale": "Сценарий воспроизведения проверяет переход к лабораторному обсуждению из двух допустимых кандидатов."
+}

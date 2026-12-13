@@ -9,3 +9,8 @@ dist/
 calls.sqlite*
 /report.html
 .ultra-cook*/
+/rust/target/
+/rust/memory/.local/
+/rust/experiments/runs/
+*.pdb
+/route.json

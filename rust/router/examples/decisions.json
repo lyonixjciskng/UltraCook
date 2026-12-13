@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "router.matrix.fixtures",
+  "id": "fixture:drawing-prepared-answers-v1",
+  "next_axes": [
+    {"axis_id": "workflow", "rationale": "Сначала проверю, как использовать доступный источник действующей версии."}
+  ],
+  "values": [
+    {
+      "axis": "model_id", "admitted_ids": ["fixture-model-text", "fixture-model-vision"],
+      "answer": {"kind": "select_value", "choice_id": "fixture-model-text", "rationale": "Для базовой выписки по строке опираюсь на накопленный учебный опыт с текстом."}
+    },
+    {
+      "axis": "model_id", "admitted_ids": ["fixture-model-vision"],
+      "answer": {"kind": "select_value", "choice_id": "fixture-model-vision", "rationale": "Выбранному workflow нужна обработка изображения."}
+    },
+    {
+      "axis": "workflow", "admitted_ids": ["read_and_cite", "crosscheck_image_and_cite"],
+      "answer": {"kind": "select_value", "choice_id": "crosscheck_image_and_cite", "rationale": "Доступно изображение действующей версии. Сверенная расшифровка есть только у старой версии."}
+    },
+    {
+      "axis": "workflow", "admitted_ids": ["read_and_cite"],
+      "answer": {"kind": "clarify", "question": "Где взять подтверждённую текстовую расшифровку нужной позиции версии 2?"}
+    },
+    {
+      "axis": "reasoning", "admitted_ids": ["low"],
+      "answer": {"kind": "select_value", "choice_id": "low", "rationale": "Для одного прохода по расшифровке достаточно low."}
+    },
+    {
+      "axis": "reasoning", "admitted_ids": ["medium"],
+      "answer": {"kind": "select_value", "choice_id": "medium", "rationale": "Сверка изображения по двум проходам требует medium."}
+    }
+  ]
+}

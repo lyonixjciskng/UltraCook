@@ -1,0 +1,15 @@
+{
+  "schema": "queue-decision/1",
+  "sample": {
+    "activeJob": {"id": "P-01", "note": "Текущую печать не прерывать"},
+    "queue": [
+      {"id": "P-02", "note": "Сохранить порядок, если возможно", "minutes": 40},
+      {"id": "P-03", "note": "Срочно: нужна для ближайшей проверки посадки", "minutes": 10}
+    ]
+  },
+  "decision": {
+    "model": "respan/span-02-20261015",
+    "receipt": "jev-code:f9f43fd3ac3688ff7a45755d8f0f5aedbfa89bc4a654948256a7bede7266c0b1",
+    "option": "promote"
+  }
+}

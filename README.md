@@ -66,6 +66,36 @@ In one [maintenance trial](docs/field-notes.md), two specialists checked the rea
 
 The [team graph](src/maf11/graph.py), [choice history](src/maf11/memory.py), [journal](src/maf11/journal.py) and [verification bridge](src/maf11/rc_bridge.py) are included here. The maintainer's live Codex sessions, Jev routing service and private project history stay on the host. You can connect your own selector, worker and memory store.
 
+## Run the Rust modules with Python
+
+The [Rust workspace](rust/README.md) contains nine local tools. Python coordinates the team. Rust handles versioned memory, routing, context assembly, experiments and validation. Installing the Python package alone leaves the native tools unbuilt.
+
+Use a fresh virtual environment that meets the [Python requirement](pyproject.toml) and a current stable Rust toolchain. Run the following from the repository root.
+
+```sh
+python -m pip install .
+cargo build --manifest-path rust/Cargo.toml --workspace --locked
+python examples/native_review.py
+```
+
+A cinema updates its fallback player from 2 to 3. Rust memory retrieves the new revision. The router checks the selected source. The context builder verifies the bytes before the Python graph compares the quote with the original line. Run `python examples/native_review.py --stale` to substitute the old file. The expected result is `source_sha_mismatch` and exit code 2. Both runs use local fixtures.
+
+## Technology & acknowledgements
+
+Ultra Cook connects step-by-step routing, replaceable worker and memory interfaces, targeted corrections and artifact verification. The following projects shaped different parts of that work.
+
+| Project | Where it contributed |
+| --- | --- |
+| [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | The first local integration used its Python SDK for agent workflows. This edition runs the [Ultra Cook graph](src/maf11/graph.py). |
+| [Harness² · Google Research](https://github.com/google-research/harness2) | Inspired the comparison of candidate workflows against a baseline. Our [Rust experiment runner](rust/experiments/src/main.rs) tests a change and exercises rollback on local fixtures. |
+| [Elephant-Goldfish Model · Google](https://github.com/google/elephant-goldfish-model) | Informed the development practice of pairing a lead that retains context with a fresh reviewer. |
+| [Semantica](https://github.com/semantica-agi/semantica) | An early memory pilot used it to represent decisions and their sources as a graph. The [bundled memory tool](rust/memory/src/main.rs) runs locally in Rust. |
+| [LangGraph](https://github.com/langchain-ai/langgraph) | Used in separate worker and checkpoint experiments. |
+| [Jev · TypeSafe](https://openrouter.ai/typesafe) | A decision model used by the maintainer’s host. The open graph accepts a [selector callback](docs/host.md). |
+| [AIOPS-100](src/aiops100/closeout.py) | Bundled verification code and bilingual procedures. The [bridge](src/maf11/rc_bridge.py) ties the task, artifact and review to one revision. |
+
+The local examples use the bundled AIOPS-100 code and require no hosted model or external orchestration service. See the [Python dependencies](pyproject.toml), [Rust lockfile](rust/Cargo.lock) and [license notices](LICENSE).
+
 ## 01 · Run the team graph
 
 From the repository root in a fresh Python 3.12+ virtual environment, install the package. The examples use local Python workers and need no API key.

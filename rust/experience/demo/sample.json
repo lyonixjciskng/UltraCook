@@ -1,0 +1,330 @@
+{
+  "schema": "experience-sample/1",
+  "snapshot": "experience-demo/1",
+  "provenance": "synthetic_fixture",
+  "window": "Полный сохранённый контрольный цикл review-demo/1",
+  "variants": [
+    {
+      "workflow": {
+        "id": "review",
+        "version": "1"
+      },
+      "executor": {
+        "id": "local-a",
+        "version": "1"
+      }
+    },
+    {
+      "workflow": {
+        "id": "review",
+        "version": "2"
+      },
+      "executor": {
+        "id": "local-a",
+        "version": "1"
+      }
+    },
+    {
+      "workflow": {
+        "id": "review",
+        "version": "1"
+      },
+      "executor": {
+        "id": "local-b",
+        "version": "2"
+      }
+    },
+    {
+      "workflow": {
+        "id": "review",
+        "version": "1"
+      },
+      "executor": {
+        "id": "local-b",
+        "version": "3"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "id": "a11",
+      "task": "task-1",
+      "conditions": "review-demo/1",
+      "variant": {
+        "workflow": {
+          "id": "review",
+          "version": "1"
+        },
+        "executor": {
+          "id": "local-a",
+          "version": "1"
+        }
+      },
+      "source": "evidence.md#a11",
+      "history": [
+        {
+          "revision": 1,
+          "decision": "accepted",
+          "source": "evidence.md#a11"
+        }
+      ],
+      "cost": null
+    },
+    {
+      "id": "a12",
+      "task": "task-2",
+      "conditions": "review-demo/1",
+      "variant": {
+        "workflow": {
+          "id": "review",
+          "version": "1"
+        },
+        "executor": {
+          "id": "local-a",
+          "version": "1"
+        }
+      },
+      "source": "evidence.md#a12",
+      "history": [
+        {
+          "revision": 1,
+          "decision": "rework",
+          "source": "evidence.md#a12"
+        },
+        {
+          "revision": 2,
+          "decision": "accepted",
+          "source": "evidence.md#a12"
+        }
+      ],
+      "cost": null
+    },
+    {
+      "id": "a13",
+      "task": "task-3",
+      "conditions": "review-demo/1",
+      "variant": {
+        "workflow": {
+          "id": "review",
+          "version": "1"
+        },
+        "executor": {
+          "id": "local-a",
+          "version": "1"
+        }
+      },
+      "source": "evidence.md#a13",
+      "history": [
+        {
+          "revision": 1,
+          "decision": "refused",
+          "source": "evidence.md#a13"
+        }
+      ],
+      "cost": null
+    },
+    {
+      "id": "a14",
+      "task": "task-4",
+      "conditions": "review-demo/1",
+      "variant": {
+        "workflow": {
+          "id": "review",
+          "version": "1"
+        },
+        "executor": {
+          "id": "local-a",
+          "version": "1"
+        }
+      },
+      "source": "evidence.md#a14",
+      "history": [],
+      "cost": null
+    },
+    {
+      "id": "a21",
+      "task": "task-1",
+      "conditions": "review-demo/1",
+      "variant": {
+        "workflow": {
+          "id": "review",
+          "version": "2"
+        },
+        "executor": {
+          "id": "local-a",
+          "version": "1"
+        }
+      },
+      "source": "evidence.md#a21",
+      "history": [
+        {
+          "revision": 1,
+          "decision": "accepted",
+          "source": "evidence.md#a21"
+        }
+      ],
+      "cost": null
+    },
+    {
+      "id": "a22",
+      "task": "task-2",
+      "conditions": "review-demo/1",
+      "variant": {
+        "workflow": {
+          "id": "review",
+          "version": "2"
+        },
+        "executor": {
+          "id": "local-a",
+          "version": "1"
+        }
+      },
+      "source": "evidence.md#a22",
+      "history": [
+        {
+          "revision": 1,
+          "decision": "accepted",
+          "source": "evidence.md#a22"
+        }
+      ],
+      "cost": null
+    },
+    {
+      "id": "a23",
+      "task": "task-3",
+      "conditions": "review-demo/1",
+      "variant": {
+        "workflow": {
+          "id": "review",
+          "version": "2"
+        },
+        "executor": {
+          "id": "local-a",
+          "version": "1"
+        }
+      },
+      "source": "evidence.md#a23",
+      "history": [
+        {
+          "revision": 1,
+          "decision": "rework",
+          "source": "evidence.md#a23"
+        },
+        {
+          "revision": 2,
+          "decision": "accepted",
+          "source": "evidence.md#a23"
+        }
+      ],
+      "cost": null
+    },
+    {
+      "id": "a24",
+      "task": "task-4",
+      "conditions": "review-demo/1",
+      "variant": {
+        "workflow": {
+          "id": "review",
+          "version": "2"
+        },
+        "executor": {
+          "id": "local-a",
+          "version": "1"
+        }
+      },
+      "source": "evidence.md#a24",
+      "history": [],
+      "cost": null
+    },
+    {
+      "id": "a31",
+      "task": "task-1",
+      "conditions": "review-demo/1",
+      "variant": {
+        "workflow": {
+          "id": "review",
+          "version": "1"
+        },
+        "executor": {
+          "id": "local-b",
+          "version": "2"
+        }
+      },
+      "source": "evidence.md#a31",
+      "history": [
+        {
+          "revision": 1,
+          "decision": "rework",
+          "source": "evidence.md#a31"
+        }
+      ],
+      "cost": null
+    },
+    {
+      "id": "a32",
+      "task": "task-2",
+      "conditions": "review-demo/1",
+      "variant": {
+        "workflow": {
+          "id": "review",
+          "version": "1"
+        },
+        "executor": {
+          "id": "local-b",
+          "version": "2"
+        }
+      },
+      "source": "evidence.md#a32",
+      "history": [
+        {
+          "revision": 1,
+          "decision": "refused",
+          "source": "evidence.md#a32"
+        }
+      ],
+      "cost": null
+    },
+    {
+      "id": "a33",
+      "task": "task-3",
+      "conditions": "review-demo/1",
+      "variant": {
+        "workflow": {
+          "id": "review",
+          "version": "1"
+        },
+        "executor": {
+          "id": "local-b",
+          "version": "2"
+        }
+      },
+      "source": "evidence.md#a33",
+      "history": [
+        {
+          "revision": 1,
+          "decision": "accepted",
+          "source": "evidence.md#a33"
+        }
+      ],
+      "cost": null
+    },
+    {
+      "id": "a34",
+      "task": "task-4",
+      "conditions": "review-demo/1",
+      "variant": {
+        "workflow": {
+          "id": "review",
+          "version": "1"
+        },
+        "executor": {
+          "id": "local-b",
+          "version": "2"
+        }
+      },
+      "source": "evidence.md#a34",
+      "history": [],
+      "cost": null
+    }
+  ]
+}

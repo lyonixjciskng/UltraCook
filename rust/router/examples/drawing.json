@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "router.matrix.experiment",
+  "id": "fixture:drawing-routing-v1",
+  "task": {
+    "id": "fixture:clamp",
+    "goal": "Подготовить маршрут для ответа «Какой допуск у крепления по действующему чертежу?»",
+    "context": {
+      "old_transcription": "doc:clamp@1#L4. Допуск 0,3 мм. Разметка годится только для версии 1.",
+      "current_source": "doc:clamp@2. Приложено учебное изображение действующего чертежа. Проверенной текстовой расшифровки версии 2 нет."
+    },
+    "requirements": [
+      "Используй действующую версию 2.",
+      "Укажи число, единицу и проверяемую ссылку на позицию.",
+      "Запроси расшифровку, если выбранный маршрут доступен только для текста."
+    ],
+    "acceptance": [
+      "Для текущего источника выбран исполнимый workflow и поддерживающая его модель.",
+      "Результат допускает явный запрос недостающей расшифровки."
+    ]
+  },
+  "axes": [
+    {
+      "id": "model_id", "question": "Какой исполнитель способен обработать источник?", "requires": [],
+      "options": [
+        {"id": "fixture-model-text", "version": "1", "description": "Работает только с текстом.", "when": {}},
+        {"id": "fixture-model-vision", "version": "1", "description": "Читает изображение и текст.", "when": {}}
+      ]
+    },
+    {
+      "id": "reasoning", "question": "Какой допустимый уровень reasoning нужен?", "requires": ["model_id"],
+      "options": [
+        {"id": "low", "version": "1", "description": "Один проход по текстовой расшифровке.", "when": {"model_id": "fixture-model-text"}},
+        {"id": "medium", "version": "1", "description": "Два прохода для сверки изображения.", "when": {"model_id": "fixture-model-vision"}}
+      ]
+    },
+    {
+      "id": "workflow", "question": "Как сверить допуск именно по версии 2?", "requires": [],
+      "options": [
+        {"id": "read_and_cite", "version": "1", "description": "Сверить подтверждённую текстовую расшифровку текущей версии. При её отсутствии запросить её.", "when": {}},
+        {"id": "crosscheck_image_and_cite", "version": "1", "description": "Прочитать приложенный лист текущей версии и сверить найденную позицию по изображению.", "when": {}}
+      ]
+    }
+  ],
+  "fixed_order": ["model_id", "reasoning", "workflow"],
+  "required_axes": ["model_id", "reasoning", "workflow"],
+  "compatibility": [
+    {
+      "first_axis": "model_id", "second_axis": "workflow",
+      "allowed_pairs": [
+        ["fixture-model-text", "read_and_cite"],
+        ["fixture-model-vision", "read_and_cite"],
+        ["fixture-model-vision", "crosscheck_image_and_cite"]
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "axis": "model_id", "option_id": "fixture-model-text", "cohort": {
+        "id": "fixture:text-run-cohort", "when": {}, "comparable_count": 4, "accepted_first": 4,
+        "accepted_rework": 0, "rejected": 0, "unknown": 0, "evidence": ["fixture:prior-text-routes"]
+      }
+    },
+    {
+      "axis": "workflow", "option_id": "read_and_cite", "cohort": {
+        "id": "fixture:text-with-text-model-cohort", "when": {"model_id": "fixture-model-text"},
+        "comparable_count": 2, "accepted_first": 2, "accepted_rework": 0, "rejected": 0, "unknown": 0,
+        "evidence": ["fixture:prior-text-excerpts"]
+      }
+    },
+    {
+      "axis": "reasoning", "option_id": "medium", "cohort": {
+        "id": "fixture:vision-with-scan-workflow-cohort",
+        "when": {"model_id": "fixture-model-vision", "workflow": "crosscheck_image_and_cite"},
+        "comparable_count": 3, "accepted_first": 2, "accepted_rework": 1, "rejected": 0, "unknown": 0,
+        "evidence": ["fixture:prior-scan-routes"]
+      }
+    }
+  ]
+}

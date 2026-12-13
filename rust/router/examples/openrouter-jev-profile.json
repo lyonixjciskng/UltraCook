@@ -1,0 +1,13 @@
+{
+  "schema": "router.openrouter-decisions-backend/1",
+  "id": "openrouter-typesafe-jev-1.14",
+  "endpoint": "/api/alpha/decisions",
+  "request_model": "typesafe/jev-1.14",
+  "response_model": "typesafe/jev-1.14-20261014",
+  "provider_slug": "typesafe",
+  "response_provider": "TypeSafe",
+  "context_length": 262144,
+  "input_usd_per_token": 0.000000042,
+  "catalog_sha256": "bebbf217b63ac8f21163d9335bfa19e42488c09a9a321146671a5e65e5ca81e4",
+  "catalog_observed_at": "2026-11-20T21:52:27.2283975Z"
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "experience-selection/1",
+  "snapshot": "experience-demo/1",
+  "origin": "manual_fixture",
+  "comparisons": [
+    {
+      "decision": "compare",
+      "left": {
+        "workflow": {
+          "id": "review",
+          "version": "1"
+        },
+        "executor": {
+          "id": "local-a",
+          "version": "1"
+        }
+      },
+      "right": {
+        "workflow": {
+          "id": "review",
+          "version": "2"
+        },
+        "executor": {
+          "id": "local-a",
+          "version": "1"
+        }
+      },
+      "rationale": "Те же задания и рубрика. Исполнитель и его версия фиксированы."
+    },
+    {
+      "decision": "compare",
+      "left": {
+        "workflow": {
+          "id": "review",
+          "version": "1"
+        },
+        "executor": {
+          "id": "local-a",
+          "version": "1"
+        }
+      },
+      "right": {
+        "workflow": {
+          "id": "review",
+          "version": "1"
+        },
+        "executor": {
+          "id": "local-b",
+          "version": "2"
+        }
+      },
+      "rationale": "Те же задания и рубрика. Workflow и его версия фиксированы."
+    },
+    {
+      "decision": "compare",
+      "left": {
+        "workflow": {
+          "id": "review",
+          "version": "1"
+        },
+        "executor": {
+          "id": "local-a",
+          "version": "1"
+        }
+      },
+      "right": {
+        "workflow": {
+          "id": "review",
+          "version": "1"
+        },
+        "executor": {
+          "id": "local-b",
+          "version": "3"
+        }
+      },
+      "rationale": "Проверка отсутствия общей выборки для новой версии исполнителя."
+    },
+    {
+      "decision": "abstain",
+      "rationale": "Одновременно отличаются workflow и исполнитель. Вклад по отдельности здесь не оценивается."
+    }
+  ]
+}

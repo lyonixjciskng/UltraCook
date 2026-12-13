@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add a locked [Rust workspace](rust/README.md) with nine tools and a Python adapter. The optional native review checks a correction against the source bytes and rejects a stale file.
+- Support workspace builds and isolated data directories for memory and experiments. Reject incomplete connector claims and mismatched completions.
+- Document component origins, integration boundaries, and startup and verification steps for agents.
+
 ## Ultra Cook · MAF 11 · 11.0.0rc1
 
 - Compare four [context strategies](docs/context.md) on the same catalogs. Inspect both stage inputs in the offline HTML report.
