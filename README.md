@@ -1,4 +1,4 @@
-![/Ultra Cook · A decision matrix for every step. Self-directed. Self-improving. Built without Claude.](docs/flow.svg)
+![/Ultra Cook · A decision matrix for every step. Self-directed. Self-improving. Built without Claude.](docs/ultra-cook.png)
 
 # Ultra Cook
 
