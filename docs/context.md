@@ -1,4 +1,6 @@
-# Which context belongs in the next step?
+# Research prototype · Which context belongs in the next step?
+
+This optional experiment explores a future direction for the matrix. After installing the package, run `python -m maf11.context` for the comparison or `python examples/context_report.py report.html` to create a local report. This runs outside a live Codex session.
 
 The experiment uses the [English](../src/aiops100/resources/en/.aiops/rules.json) and [Russian](../src/aiops100/resources/ru/.aiops/rules.json) catalogs and asks for the IDs introduced in version 1.1.0. It compares records for equality by ID and version across languages. It does not judge the translations.
 
