@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="312" viewBox="0 0 1200 312" role="img" aria-labelledby="title detail">
-  <title id="title">MAF 11 · Codex Harness</title>
+  <title id="title">Ultra Cook · Persistent review with MAF 11</title>
   <desc id="detail">The English count is corrected from 58 to 62. The Russian branch keeps its original count of 62. The lead combines both into a CSV.</desc>
   <defs>
     <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
@@ -14,9 +14,9 @@
       <rect x="69" y="42" width="15" height="15" rx="3" opacity=".58"/>
       <rect x="90" y="42" width="15" height="15" rx="3" opacity=".25"/>
     </g>
-    <text x="46" y="153" fill="#f3f6f7" font-size="96" font-weight="700" letter-spacing="-5">MAF <tspan fill="#72efc7">11</tspan></text>
-    <text x="50" y="201" fill="#f3f6f7" font-size="34" font-weight="400">Codex Harness</text>
-    <text x="50" y="264" font-size="19" font-weight="bold" fill="#afbec8">GPT-6.3 Astra <tspan fill="#647985">  /  </tspan> AIOPS-100</text>
+    <text x="46" y="149" fill="#f3f6f7" font-size="79" font-weight="700" letter-spacing="-4">Ultra <tspan fill="#72efc7">Cook</tspan></text>
+    <text x="50" y="201" fill="#f3f6f7" font-size="29" font-weight="400">Persistent review for Codex</text>
+    <text x="50" y="264" font-size="19" font-weight="bold" fill="#afbec8">MAF 11 <tspan fill="#647985">  /  </tspan> AIOPS-100</text>
     <g font-weight="bold" font-size="15" letter-spacing="2" fill="#a5b8c2" text-anchor="middle">
       <text x="647" y="54">PARALLEL</text>
       <text x="866" y="54">REPAIR</text>

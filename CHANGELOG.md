@@ -1,10 +1,12 @@
 # Changelog
 
-## MAF 11 · Unreleased
+## Ultra Cook · MAF 11 · 11.0.0rc1
 
 - Extract the portable team graph and project history from the Codex host.
 - Include the pinned AIOPS-100 verifier, CLI and bilingual procedures.
 - Add an offline release inventory example with selective correction and timeout handling.
+- Add a persistent callback journal, explicit pause and resume, and a process-exit regression test.
+- Document the [development history](docs/history.md), including two partially recovered candidates.
 
 # AIOPS-100 history
 

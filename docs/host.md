@@ -33,6 +33,24 @@ If a reviewer can see only a structural summary for a branch, the host must reda
 
 Only the lead writes files. Run live workers in separately restricted sessions. A Python callback in the same process has the permissions of that process. The host must persist dispatch identity before invoking a service and reconcile any uncertain outcome before a new invocation.
 
+## Resume an interrupted review
+
+Use the [journal](../src/maf11/journal.py) with deterministic local routing. Create one private directory per job. Bind the input bytes, revision and policy version to that job. For example, given your own `spec`, `select` and `invoke` callbacks
+
+```python
+from pathlib import Path
+from maf11.journal import Journal
+
+job = {"spec": spec, "policy": "v1", "input": input_sha256, "revision": 1}
+run = Journal(Path(".ultra-cook-review"), job, resume=resume_requested)
+report = run.execute(spec, select, invoke)
+```
+
+- Start with `resume_requested=False`. In a new process, pass `True` for the same job and directory. A missing directory stops the resume. If the contents change, reconcile the original operation before considering a new revision.
+- The selector runs again and must return the same choices. Use a single lead and local, deterministic decisions. The journal saves worker reservations before dispatch and compares the node, packet and schema before replaying a reply. An unanswered reservation blocks reopening. Inspect it using the original provider's record. Never delete the journal to retry an uncertain operation.
+- The journal stores JSON replies in plaintext. Keep the directory out of version control and outside worker access. Digests catch accidental changes. A trusted host controls permissions and reviewer identity.
+- Treat replayed results as prior evidence. The report sets overlap to `None` if any callback was reused. The host still needs to reconstruct and check the artifact, enforce its own write rules and obtain independent approval. The journal covers graph callbacks only. External side effects require their own operation tracking.
+
 ## Hand off a file
 
 1. Call `rc_bridge.make_contract(records, task_id, executor, criteria, filename)` before execution. Store the returned digest outside the writer's reach. Keep records separate from output.
