@@ -29,6 +29,17 @@ The idea is to move the individual routing decisions, execution details and revi
 
 </details>
 
+<details>
+<summary>Why Ultra Cook?</summary>
+
+The name started as a joke. I’d seen the xQc *mega cook* meme, and I’m a big fan of Ultra reasoning. At some point I told Codex that mega cooking wasn’t enough anymore.
+
+> We need ultra cookin
+
+The name stuck.
+
+</details>
+
 ## What ships here
 
 Ultra Cook is the portable core of MAF 11, a modular system built for work in Codex. The lead can handle a simple task alone. For a larger job, a decision matrix picks a team and assigns each specialist a role, a model profile, a skill and a tool. Past outcomes can inform the next choice.
