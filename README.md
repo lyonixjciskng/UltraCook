@@ -2,6 +2,10 @@
 
 # Ultra Cook
 
+**I want to hand off a task and get on with my day.**
+
+I got tired of checking back, correcting the agent and finding that the job was still only half done.
+
 I got into AI in September. Back then I’d give GPT-6 Astra a task in Ultra mode, watch it work incredibly hard, and still get a terrible result. Then I’d point it to one specific skill, ask again, and the result would be much better.
 
 I started sending it Reels about new tools. I’d have it watch each one and track down the skill if there was one. My collection kept growing. Then another task went badly. I checked which skill the agent had picked.
@@ -19,7 +23,9 @@ I was still spelling out the workflow, which model to use, how much reasoning to
 
 I wanted it to learn from the outcomes. I think of it as tuning the harness. Models come and go. I want to keep the skills, the memory and the experience that make the next choice better. That’s why I’ve tried to make each part replaceable.
 
-Persistent mode finally gave me the role I had in mind for the lead. In my experience it’s a much better orchestrator than executor. I want that conversation to hold the goal and decide **what to tackle next**. MAF figures out **how to get it done**.
+That’s what excites me about Persistent mode. In my experience, it’s a much stronger orchestrator than executor. I want the lead conversation to hold the goal and decide **what to tackle next**. MAF figures out **how to get it done**.
+
+The idea is to move the individual routing decisions, execution details and review rounds out of the lead’s context. I want it to get the findings it needs to keep going. My goal is to finish the work faster with less supervision.
 
 </details>
 
