@@ -54,7 +54,7 @@ flowchart LR
 - **[Project history](src/maf11/memory.py)** compares assessed choices for the same project and task family. The [stores](src/maf11/storage.py) support memory and SQLite. A corrected result retains the original defect.
 - **[AIOPS-100 bridge](src/maf11/rc_bridge.py)** freezes the contract before work starts. A changed artifact, mismatched revision or stale review fails [verification](src/aiops100/closeout.py). The host supplies the trusted hashes and enforces separate reviewer identities.
 
-In a [three-case Codex host trial](docs/field-notes.md), one case needed a targeted correction. Two cases required a local content check by the lead. All three final outputs passed a separate review.
+In [two real maintenance tasks](docs/field-notes.md), the host reran just the logic check in one case and returned restricted evidence to the lead in the other. A separate reviewer accepted both final outputs.
 
 The portable distribution includes the graph, storage, verification CLI, English and Russian procedures, and [the offline example](src/maf11/__main__.py). The example uses deterministic Python functions. Model names in its trace show routing choices. A live Codex host provides its own authorized callbacks, permissions and reviewer. Machine configuration, private history and provider credentials stay outside this repository.
 
