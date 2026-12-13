@@ -2,7 +2,28 @@
 
 # Ultra Cook
 
-**One lead, a team chosen for the task, and a check on the result.**
+I got into AI in September. Back then I’d give GPT-6 Astra a task in Ultra mode, watch it work incredibly hard, and still get a terrible result. Then I’d point it to one specific skill, ask again, and the result would be much better.
+
+I started sending it Reels about new tools. I’d have it watch each one and track down the skill if there was one. My collection kept growing. Then another task went badly. I checked which skill the agent had picked.
+
+**None.**
+
+Even when I explicitly asked it to choose a skill, it often tried to do everything itself. Around that time I came across decision models and thought, *why can’t one of those pick the skill?*
+
+That was the start of MAF.
+
+<details>
+<summary>How one choice grew into a matrix</summary>
+
+I was still spelling out the workflow, which model to use, how much reasoning to give it and who should review the result. I wanted to automate those choices, make the work faster and better, and keep the cost of choosing close to zero.
+
+I wanted it to learn from the outcomes. I think of it as tuning the harness. Models come and go. I want to keep the skills, the memory and the experience that make the next choice better. That’s why I’ve tried to make each part replaceable.
+
+Persistent mode finally gave me the role I had in mind for the lead. In my experience it’s a much better orchestrator than executor. I want that conversation to hold the goal and decide **what to tackle next**. MAF figures out **how to get it done**.
+
+</details>
+
+## What ships here
 
 Ultra Cook is the portable core of MAF 11, a modular system built for work in Codex. The lead can handle a simple task alone. For a larger job, a decision matrix picks a team and assigns each specialist a role, a model profile, a skill and a tool. Past outcomes can inform the next choice.
 
