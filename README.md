@@ -147,3 +147,5 @@ Both languages ship with 62 rules, 10 standard procedures, 13 recovery guides, 5
 ## Next research step
 
 Can a live agent load a skill only when needed and release its instructions once the step is complete? The goal is to preserve the user’s constraints and verified findings while minimizing the instructions carried into each new step. A separate [local experiment](docs/context.md) compares input shapes. Whether this works inside a running Codex conversation, and how it affects quality and token use, remains open.
+
+<p align="right"><sub>* Built without Claude</sub></p>
