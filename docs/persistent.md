@@ -4,6 +4,8 @@
 
 The [matrix](matrix.svg) decides how to execute a step. Persistent decides **which result the project needs next** and keeps track of what has been verified.
 
+![MAF 13.2 host. The queue reserves a step, the matrix selects workers, and a completion event wakes the lead to check the result.](persistent-overview.svg)
+
 ![The lead keeps the goal and waits while a worker runs. An event wakes the active call, the host rechecks evidence, and the lead continues or requests independent review.](persistent.svg)
 
 ## A worked example

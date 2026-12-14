@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="812" viewBox="0 0 1240 812" role="img" aria-labelledby="heading desc">
+<title id="heading">Persistent Ultra Cook</title>
+<desc id="desc">The lead sets the goal. The queue reserves one step and the matrix assigns the work. Completion wakes the waiting lead. The host checks evidence before the lead decides to continue or request independent review.</desc>
+<rect width="1240" height="812" rx="22" fill="#0d0d11"/>
+<g font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<text x="37" y="65" font-size="39" font-weight="600" letter-spacing="-1.1" fill="#fff">Persistent /<tspan fill="#ad7aff">Ultra</tspan> Cook</text>
+<text x="1202" y="61" text-anchor="end" font-family="Consolas,monospace" font-size="23" letter-spacing="1.5" fill="#c6a9ff">MAF 13.2 HOST</text>
+<g transform="translate(36 100)">
+<rect width="332" height="174" rx="20" fill="#19191f" stroke="#3b3b44" stroke-width="2"/>
+<path transform="translate(22 18) scale(1.48)" d="M3 4H21V17H11L6 21V17H3Z M7 9L10 11.5 7 14 M13 14H17" stroke="#c8c6d3" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="309" y="45" text-anchor="end" font-size="22" font-weight="400" fill="#a3a3b0" font-family="Consolas,monospace">01</text>
+<text x="22" y="88" text-anchor="start" font-size="30" font-weight="600" fill="#f8f7ff" letter-spacing="-.5">Lead</text>
+<text x="22" y="124" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">Keeps the goal and</text>
+<text x="22" y="152" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">acceptance criteria</text>
+</g>
+<g transform="translate(454 100)">
+<rect width="332" height="174" rx="20" fill="#19191f" stroke="#3b3b44" stroke-width="2"/>
+<path transform="translate(22 18) scale(1.48)" d="M4 3H20V9H4Z M4 14H12V20H4Z M16 17L18 19 22 14" stroke="#c8c6d3" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="309" y="45" text-anchor="end" font-size="22" font-weight="400" fill="#a3a3b0" font-family="Consolas,monospace">02</text>
+<text x="22" y="88" text-anchor="start" font-size="30" font-weight="600" fill="#f8f7ff" letter-spacing="-.5">Queue</text>
+<text x="22" y="124" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">Reserves one step</text>
+<text x="22" y="152" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">before dispatch</text>
+</g>
+<g transform="translate(872 100)">
+<rect width="332" height="174" rx="20" fill="#21182f" stroke="#8f5cda" stroke-width="2"/>
+<path transform="translate(22 18) scale(1.48)" d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 17.5H21 M17.5 14V21" stroke="#b589ff" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="309" y="45" text-anchor="end" font-size="22" font-weight="400" fill="#c9aaff" font-family="Consolas,monospace">03</text>
+<text x="22" y="88" text-anchor="start" font-size="30" font-weight="600" fill="#c9aaff" letter-spacing="-.5">Matrix</text>
+<text x="22" y="124" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">Selects the team,</text>
+<text x="22" y="152" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">context and checks</text>
+</g>
+<g transform="translate(872 392)">
+<rect width="332" height="174" rx="20" fill="#21182f" stroke="#8f5cda" stroke-width="2"/>
+<path transform="translate(22 18) scale(1.48)" d="M2 12H7L10 4 14 20 17 12H22" stroke="#b589ff" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="309" y="45" text-anchor="end" font-size="22" font-weight="400" fill="#c9aaff" font-family="Consolas,monospace">04</text>
+<text x="22" y="88" text-anchor="start" font-size="30" font-weight="600" fill="#c9aaff" letter-spacing="-.5">Wake event</text>
+<text x="22" y="124" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">A completion event</text>
+<text x="22" y="152" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">resumes the waiting call</text>
+</g>
+<g transform="translate(454 392)">
+<rect width="332" height="174" rx="20" fill="#19191f" stroke="#3b3b44" stroke-width="2"/>
+<path transform="translate(22 18) scale(1.48)" d="M3 11a8 8 0 1 1 16 0 8 8 0 1 1-16 0 M17 17L22 22 M7 11L10 14 15 8" stroke="#c8c6d3" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="309" y="45" text-anchor="end" font-size="22" font-weight="400" fill="#a3a3b0" font-family="Consolas,monospace">05</text>
+<text x="22" y="88" text-anchor="start" font-size="30" font-weight="600" fill="#f8f7ff" letter-spacing="-.5">Verification</text>
+<text x="22" y="124" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">Matches the result</text>
+<text x="22" y="152" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">to its step and review</text>
+</g>
+<g transform="translate(36 392)">
+<rect width="332" height="174" rx="20" fill="#19191f" stroke="#3b3b44" stroke-width="2"/>
+<path transform="translate(22 18) scale(1.48)" d="M6 22V12Q6 6 12 6H21 M17 2L21 6 17 10 M6 18Q6 14 12 14H21 M17 10L21 14 17 18" stroke="#c8c6d3" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="309" y="45" text-anchor="end" font-size="22" font-weight="400" fill="#a3a3b0" font-family="Consolas,monospace">06</text>
+<text x="22" y="88" text-anchor="start" font-size="30" font-weight="600" fill="#f8f7ff" letter-spacing="-.5">Next move</text>
+<text x="22" y="124" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">A selector advises.</text>
+<text x="22" y="152" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">The lead decides.</text>
+</g>
+<path d="M385 187h47m-11 -11l11 11 -11 11" stroke="#a5a3b3" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M803 187h47m-11 -11l11 11 -11 11" stroke="#a5a3b3" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M855 479h-47m11 -11l-11 11 11 11" stroke="#a5a3b3" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M437 479h-47m11 -11l-11 11 11 11" stroke="#a5a3b3" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M202 377V291 M191 302L202 291 213 302" stroke="#b589ff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M1038 291V377 M1027 366L1038 377 1049 366" stroke="#b589ff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<text x="229" y="342" text-anchor="start" font-size="23" font-weight="400" fill="#c7a6ff">Continue or revise</text>
+<text x="1011" y="342" text-anchor="end" font-size="23" font-weight="400" fill="#c7a6ff">Worker returns</text>
+<rect x="463" y="304" width="314" height="56" rx="28" fill="#17161e" stroke="#413a50" stroke-width="1.5"/>
+<path transform="translate(484 314) scale(1.48)" d="M8 5V19 M16 5V19" stroke="#b589ff" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="534" y="340" text-anchor="start" font-size="23" font-weight="500" fill="#ece8f8">The lead waits</text>
+<path d="M202 581V647 M191 636L202 647 213 636" stroke="#a5a3b3" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<text x="230" y="621" text-anchor="start" font-size="23" font-weight="400" fill="#dad8e3">All requirements covered</text>
+<rect x="36" y="662" width="1168" height="114" rx="19" fill="#17171d" stroke="#45414e" stroke-width="2"/>
+<path transform="translate(62 699) scale(1.48)" d="M12 2L21 6V11Q21 18 12 22Q3 18 3 11V6Z M8 12L11 15 16 9" stroke="#b589ff" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="123" y="711" text-anchor="start" font-size="29" font-weight="600" fill="#f9f8ff">Independent final review</text>
+<text x="123" y="746" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">Checks the exact deliverable against the original goal</text>
+<text x="1179" y="728" text-anchor="end" font-size="23" font-weight="400" fill="#a3a3b0" font-family="Consolas,monospace">07</text>
+</g></svg>

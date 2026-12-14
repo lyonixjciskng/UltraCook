@@ -107,6 +107,8 @@ The [memory module](src/maf11/memory.py) records how choices worked out on compa
 
 The lead keeps the goal. The matrix decides how to execute one step. The lead sleeps while the worker runs. A completion event wakes the lead, and Jev recommends whether to continue, recheck, improve or send the result for independent review.
 
+![MAF 13.2 host. The queue reserves a step, the matrix selects workers, and a completion event wakes the lead to check the result.](docs/persistent-overview.svg)
+
 ![Persistent Ultra Cook. The lead reserves a step, waits for a result, verifies it and either continues or requests an independent final review.](docs/persistent.svg)
 
 For example, one worker might compare the number of rules in two catalogs. Another finds that a rule was replaced even though the counts match. The lead keeps the valid count and sends the membership discrepancy back for correction.
