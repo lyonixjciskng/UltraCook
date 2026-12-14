@@ -1,8 +1,10 @@
-# Ultra Cook 13.2 · portable host guide
+# Ultra Cook 13.3 · portable host guide
 
 [Install the Codex skill](../START_HERE.md) · [Persistent diagram](persistent.md) · [MAF 12 API](maf12.md) · [Team graph](host.md)
 
 Use the skill for native Codex delegation. The Python core is for a host that wants to route stages, account for coverage and compare assessed outcomes. The host owns authentication, scopes, executor permissions and independent review. The examples below use local functions.
+
+For `Matrix.submit`, one bounded join, grouped comparisons, acceptance lists and scoped follow-ups, see [Ordinary Ultra](ordinary.md). The [13.2 Persistent protocol](persistent.md) and its wake-up diagrams are unchanged. Use an ordinary handle for one active process. Use a board to reopen a durable job.
 
 ## Run the catalog checks
 

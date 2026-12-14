@@ -12,19 +12,26 @@ Identify the goal, the input revision, what must stay unchanged, the permitted a
 
 ## First run
 
-Start with [the MAF 13.2 host guide](docs/maf13.md). The stage API is `maf13.Matrix`. The persistent queue is `maf13.Board`. The MAF 11 and 12 entry points and the Rust workspace remain supported.
+Start with [the MAF 13.3 host guide](docs/maf13.md). The stage API is `maf13.Matrix`. The persistent queue is `maf13.Board`. The MAF 11 and 12 entry points and the Rust workspace remain supported.
 
 From a clean checkout, use an isolated Python environment compatible with [pyproject.toml](pyproject.toml). Install only when authorized. The Python examples use local callbacks. Their profile names describe routing decisions. They do not prove that a particular model, tool or skill ran.
 
 ```sh
 python -m pip install .
 python -m maf13
+python -m maf13 --ordinary
 python -m maf13 --persistent
 python -m maf12
 python -m maf11 --case repair
 ```
 
 Look for one targeted recount and an independent review still pending. For native work, use the [Rust guide](rust/README.md). Run `cargo build --manifest-path rust/Cargo.toml --workspace --locked` and `python examples/native_review.py`. The latter reads a corrected document in temporary storage. It never needs a provider account. Keep both demos offline after dependencies are installed.
+
+## Ordinary work
+
+Read [the ordinary run contract](docs/ordinary.md). Submit once. Do independent work, then join the original handle. Reconcile missing results before any new action. Inspect the checks, evidence, coverage and open issues. Keep the final approval separate. Exercise `python -m maf13 --ordinary --mismatch` and expect exit 2 with `comparison_mismatch`.
+
+For setup and upgrades verify both the entry point and policy using `--check`. Offer [the UI guide](skills/ultracook-ui/SKILL.md) for a new interface or an explicit redesign. Read the applicable DESIGN.md and try the primary and a failing scenario. Use a measurable goal and create a persistent goal only on explicit request. See [credits and optional resources](docs/credits.md).
 
 ## Run a real job
 

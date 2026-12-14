@@ -1,5 +1,13 @@
 # Changelog
 
+## [13.3.0](https://github.com/lyonixjciskng/UltraCook/releases/tag/v13.3.0) · 2026-12-15
+
+- [Submit once and join](docs/ordinary.md) after doing independent work. The lead can read a compact result or the full snapshot. The host still owns timeouts and independent review.
+- Group eligible short Ultra comparisons without losing the recount or handoff. Preserve explicit English and Russian checks. Repeated defects with unchanged answers now require a replacement or escalation.
+- Require host verification before reusing a prior result. Stop a disallowed Freehand transfer before choosing a profile.
+- Add the optional [Ultra Cook UI skill](skills/ultracook-ui/SKILL.md), explicit setup checks and a guarded upgrade from stock 13.2.0. [Goal guidance and sources](docs/credits.md) cover the optional external skill.
+- Keep the 13.2 Persistent board, the MAF 11 and 12 entry points, Rust workspace, and historical release tags. [Обзор изменений на русском](docs/ordinary.ru.md).
+
 ## [13.2.0](https://github.com/lyonixjciskng/UltraCook/releases/tag/v13.2.0) · 2026-12-14
 
 - Port Persistent waiting and continuation decisions to [the public API](docs/maf13.md). Run `python -m maf13 --persistent` for the offline example.

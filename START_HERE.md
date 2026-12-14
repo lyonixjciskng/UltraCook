@@ -41,11 +41,22 @@ Replace the example path with the actual directory. If the owner has authorized 
 
 ```sh
 python tools/install_skill.py --project "/path/to/your/project" --apply
+python tools/install_skill.py --project "/path/to/your/project" --check
 ```
 
 The [installer](tools/install_skill.py) copies the skill into `.agents/skills/ultracook/` in that project. It checks both files, recognizes an identical install and stops on a conflicting destination. The skill is plain text. The installer leaves global settings, project rules, hooks and provider configuration alone.
 
-**Without Python** — copy only [SKILL.md](skills/ultracook/SKILL.md) and [agents/openai.yaml](skills/ultracook/agents/openai.yaml) into the same relative layout under a new `.agents/skills/ultracook/` directory. Stop if that directory exists or a link redirects the destination. Verify both copies against the reviewed originals.
+**Optional UI skill and upgrades.** Add `--with-ui` to preview, apply and check both skills. To update a stock 13.2 installation and add [Ultra Cook UI](skills/ultracook-ui/SKILL.md), use the new source checkout. Omit `--with-ui` throughout for the base skill alone.
+
+```sh
+python tools/install_skill.py --project "/path/to/your/project" --upgrade --with-ui
+python tools/install_skill.py --project "/path/to/your/project" --upgrade --with-ui --apply
+python tools/install_skill.py --project "/path/to/your/project" --with-ui --check
+```
+
+The installer checks all selected destinations before it writes. An upgrade requires an exact match to the two original 13.2.0 files. A customized or incomplete copy stops the operation. Compare the differences before deciding what to keep. Avoid concurrent edits during installation. `--check` reads each selected file and reports its SHA-256 after matching it against the reviewed source. It exits with code 2 on failure.
+
+**Without Python.** Unpack the skills ZIP outside the project. Copy the `ultracook` folder and optionally `ultracook-ui` into `.agents/skills/` in your project. Each folder contains `SKILL.md` and `agents/openai.yaml`. Stop if a target folder exists or a link redirects it. Compare each copy against the reviewed original.
 
 ### 4. Prove it works
 
@@ -65,10 +76,12 @@ Report the installed path, invocation, workers actually observed, result and any
 
 ### 5. Add only what the task needs
 
+- **Interface design.** For a new interface or a requested redesign, select `$ultracook-ui`. The bundled guide is written in Russian. Use the user's language. Check the project's `DESIGN.md`, test the main interaction, keyboard navigation and a failure state, then repeat the affected flow after fixing it. For a small fix keep the approved design.
+- **Goal definition.** If the user asks for help setting a goal, use [OpenAI's define-goal](https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/define-goal/SKILL.md) when available. It is a separate, optional skill. If the owner explicitly requests installation, use `$skill-installer define-goal` in Codex and verify the installed skill. Try `$define-goal Help me define a measurable checkout goal. Draft only.` Without it, agree on the result, evidence and stopping condition directly. Only create a persistent goal when explicitly requested.
 - [Portable Python core](docs/maf13.md) — run the local examples and wire a selector and worker callbacks.
 - [Persistent Ultra Cook](docs/persistent.md) — connect a real host for durable state, wake events, recovery and independent review.
 - [Compatibility and contributor rules](AGENTS.md) — keep project-specific customization in the host.
 
-To undo this installation, first compare both files with the originals. With permission remove only the unchanged copies created here. Preserve user edits and unrelated skills.
+To undo this installation, first compare each selected file with the originals. With permission remove only the unchanged copies created here. Preserve user edits and unrelated skills.
 
 [Codex skills](https://developers.openai.com/codex/skills/) · [Native subagents](https://developers.openai.com/codex/subagents/) · [Desktop slash commands](https://learn.chatgpt.com/docs/reference/slash-commands)

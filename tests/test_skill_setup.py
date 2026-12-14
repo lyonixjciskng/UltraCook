@@ -1,6 +1,8 @@
 """Exercise the public installer in temporary projects, with no Codex account."""
 import os
+from hashlib import sha256
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -51,6 +53,57 @@ class SkillSetup(unittest.TestCase):
         self.invoke("--apply", expected=2)
         self.assertEqual(existing.read_bytes(), b"personal copy")
         self.assertEqual(list(self.dest.iterdir()), [existing])
+
+    def test_ui_is_optional_and_readback_checks_both_files(self):
+        ui = self.dest.with_name("ultracook-ui")
+        self.invoke("--with-ui", "--check", expected=2)
+        plan = self.invoke("--with-ui")
+        self.assertIn(b"ultracook-ui", plan)
+        self.assertEqual(list(self.project.iterdir()), [])
+        self.invoke("--apply")
+        self.assertFalse(ui.exists())
+        self.invoke("--with-ui", "--apply")
+        report = self.invoke("--with-ui", "--check")
+        self.assertEqual(report.count(b"Ultra Cook verified"), 2)
+        for folder in (self.dest, ui):
+            for name in ("SKILL.md", "agents/openai.yaml"):
+                expected = (SOURCE.parent / folder.name / name).read_bytes()
+                self.assertEqual((folder / name).read_bytes(), expected)
+                self.assertIn(sha256(expected).hexdigest().encode(), report)
+        policy = ui / "agents/openai.yaml"
+        policy.write_bytes(b"edited")
+        self.invoke("--with-ui", "--check", expected=2)
+        self.invoke("--with-ui", "--upgrade", "--apply", expected=2)
+        self.assertEqual(policy.read_bytes(), b"edited")
+
+    def test_ui_conflict_stops_before_base_install(self):
+        ui = self.dest.with_name("ultracook-ui")
+        ui.mkdir(parents=True)
+        (ui / "SKILL.md").write_bytes(b"custom UI")
+        self.invoke("--with-ui", "--apply", expected=2)
+        self.assertFalse(self.dest.exists())
+        self.assertEqual((ui / "SKILL.md").read_bytes(), b"custom UI")
+
+    def test_upgrade_requires_exact_pair_and_explicit_apply(self):
+        self.invoke("--apply")
+        entry = self.dest / "SKILL.md"
+        prior = b"fixture for an earlier release"
+        entry.write_bytes(prior)
+        self.invoke("--upgrade", "--apply", expected=2)
+        self.assertEqual(entry.read_bytes(), prior)
+
+        # Use a fixture pin so a source ZIP needs no historical checkout.
+        installer = runpy.run_path(str(SCRIPT))
+        installer["PREVIOUS"]["SKILL.md"] = sha256(prior).hexdigest()
+        setup = installer["setup"]
+        with self.assertRaises(ValueError):
+            setup(self.project, apply=True)
+        self.assertEqual(setup(self.project, upgrade=True)[0][0], "preview upgrade")
+        self.assertEqual(entry.read_bytes(), prior)
+        self.assertEqual(setup(self.project, upgrade=True, apply=True)[0][0], "upgraded")
+        self.assertEqual(entry.read_bytes(), (SOURCE / "SKILL.md").read_bytes())
+        self.invoke("--check")
+        self.invoke("--check", "--apply", expected=2)
 
     def test_unrelated_files_survive_and_extra_content_blocks_replacement(self):
         rules = self.project / "AGENTS.md"

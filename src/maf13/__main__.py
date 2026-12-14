@@ -10,9 +10,14 @@ from . import Matrix, __version__
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", action="version", version=__version__)
-    parser.add_argument("--persistent", action="store_true", help="run the two-step local Persistent board")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--ordinary", action="store_true", help="dispatch a local comparison and join once")
+    mode.add_argument("--persistent", action="store_true", help="run the two-step local Persistent board")
     parser.add_argument("--mismatch", action="store_true", help="change one ID in memory")
     args = parser.parse_args(argv)
+    if args.ordinary:
+        from .ordinary_demo import run
+        return run(mismatch=args.mismatch)
     sources = {}
     for lang in ("en", "ru"):
         rules = read_json(RESOURCES / lang / ".aiops" / "rules.json")
@@ -39,7 +44,7 @@ def main(argv=None):
     report = matrix.run(["compare", "verify_grounding", "independent"],
                         "Compare the catalogs", ["The same unique IDs must occur in both."],
                         worker=worker, sources=sources, skill="table_skill")
-    print("Ultra Cook 13.2 / local catalog check / no model calls")
+    print(f"Ultra Cook {__version__} / local catalog check / no model calls")
     for step in report["stages"]:
         detail = step["result"]["finding"] if "result" in step else step["error"]
         if step["stage"] != "independent":

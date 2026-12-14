@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "maf11-harness"
-version = "13.2.0"
-description = "Ultra Cook: MAF 13.2 Persistent waiting, continuation advice and verified read recovery"
+version = "13.3.0"
+description = "Ultra Cook: single-dispatch teams, verified follow-ups and Persistent review"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = ["jsonschema>=4.18,<5"]

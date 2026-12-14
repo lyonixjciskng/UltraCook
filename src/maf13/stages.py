@@ -6,7 +6,9 @@ import time
 from maf11 import graph
 from maf11.storage import require
 from maf12 import freehand, routing
+from . import continuation, inline
 from .context import prepare, view
+from .practices import acceptance_checks, guidance
 from .experience import Book
 from .measure import meter
 from .procedures import procedure
@@ -41,12 +43,21 @@ def _inputs(batch, sources=True):
 
 
 class Matrix:
-    def __init__(self, store, project, kind, domain):
+    def __init__(self, store, project, kind, domain, *, session=None):
         self.book = Book(store, project, [kind, domain])
         self.kind, self.domain = kind, domain
+        self.project, self.session = project, session
+
+    def submit(self, stages, goal, checks, **options):
+        """Start one ordinary run. Join the returned handle when the lead needs it."""
+        from .ordinary import submit
+        options.setdefault("group_comparisons", True)
+        return submit(self, stages, goal, checks, **options)
 
     def run(self, stages, goal, checks, *, worker, profiles=("default",), choose=None, skill="general",
-            sources=None, protected=False, select=None, invoke=None, model=None, shell=None, persist=None):
+            sources=None, protected=False, select=None, invoke=None, model=None, shell=None, persist=None,
+            prior=None, read_receipt=None, allow_previous=None, group_comparisons=False,
+            skills_root=None, pins=None):
         """Pass only permitted inputs and profiles. Run callbacks once per assignment."""
         if protected:
             return dict(state="solo", stages=[], records=[], shell=[])
@@ -57,7 +68,19 @@ class Matrix:
         require(isinstance(profiles, (list, tuple)) and profiles
                 and all(isinstance(p, str) and re.fullmatch("[a-z][a-z0-9_-]{0,47}", p) for p in profiles)
                 and len(set(profiles)) == len(profiles), "bad_profiles")
-        plan = prepare({} if sources is None else sources, checks)
+        require(allow_previous is None or callable(allow_previous), "invalid_transfer_policy")
+        try:
+            criteria = acceptance_checks(goal, checks)
+        except ValueError as exc:
+            if str(exc) != "acceptance_limit":
+                raise
+            return dict(state="needs_lead", error="acceptance_limit", stages=[], records=[], shell=[])
+        plan = prepare({} if sources is None else sources, criteria)
+        local = guidance(goal, self.kind, skills_root, pins)
+        group = ()
+        if group_comparisons:
+            stages, group = inline.grouped(stages, goal, self.kind, self.domain, sources, prior, criteria)
+        group_prompt = " ".join(inline.OPERATIONS[op] for op in group)
         method = procedure(skill)
         records, tools, teams, repairs = [], [], {}, []
         selected = []
@@ -75,7 +98,7 @@ class Matrix:
             features = dict(role="lead", stage=stage, issue="none")
             default = "structured" if stage.startswith("verify_") else options[0]
             packet = pick("stage_mode", options, default, features)
-            packet["prior"] = "available" if previous else "start"
+            packet["prior"] = "available" if previous or prior is not None else "start"
             external = choose is not None and len(options) > 1
             choice = choose(deepcopy(packet)) if external else packet["default"]
             require(choice in options, "mode_not_admitted")
@@ -83,9 +106,21 @@ class Matrix:
                         **packet)
 
         def execute(key, stage, mode, previous):
-            prior = previous["finding"] if previous else ""
             if stage.startswith("independent"):
-                return dict(handoff=True, finding=prior)
+                return dict(handoff=True, finding=previous["finding"])
+            carried = previous is None and prior is not None
+            if carried and (allow_previous is None or not continuation.admitted(
+                    prior, self.project, self.session, read_receipt)):
+                raise ValueError("prior_requires_lead")
+            text = previous["finding"] if previous else prior.text if carried else ""
+            if text and (continuation.restricted(goal + "\n" + text) or
+                         (allow_previous is not None and allow_previous(stage, mode, text) is not True)):
+                raise ValueError("prior_requires_lead")
+            grouped = stage == "compare" and bool(group)
+            task = goal + "\nIn one pass: " + group_prompt if grouped else goal
+            if mode == "freehand" and text and continuation.restricted(
+                    freehand.INSTRUCTION + " " + task + " " + text):
+                raise ValueError("prior_requires_lead")
             index = int(key.split("_")[1])
             role = "test" if stage.startswith("verify_") else "logic"
             batch = view(plan, stage, index, role)
@@ -112,11 +147,13 @@ class Matrix:
                     sent[node["key"]] = _inputs(local, has_sources)
                     return invoke(node.copy(), packet, schema)
 
-                spec = dict(text=f"{goal}\nStep: {stage}", kind=self.kind, domain=self.domain, flags=[],
+                spec = dict(text=f"{task}\nStep: {stage}", kind=self.kind, domain=self.domain, flags=[],
                             parallel=True, checks=required, sources=batch["sources"])
-                if prior:
-                    spec["text"] += "\nPrevious finding: " + prior
-                team = graph.execute(spec, team_pick, team_invoke)
+                if text:
+                    spec["text"] += "\nPrevious finding: " + text
+                if allow_previous is not None:
+                    spec["allow_previous"] = lambda role, payload: allow_previous(stage, mode, payload)
+                team = graph.execute(spec, team_pick, team_invoke, extract_checks=False)
                 teams[key] = team
                 for item in team["records"]:
                     records.append(dict(item, stage=stage, key=key+"_"+item["key"], inputs=sent.get(item["key"])))
@@ -144,6 +181,9 @@ class Matrix:
                 require(isinstance(observation, dict), "invalid_observation")
                 for field in ("evidence", "thread", "startup_ns", "usage_tokens"):
                     row[field] = observation.get(field)
+                if observation.get("held") or observation.get("transferable", True) is not True:
+                    row["held"] = True
+                    raise ValueError("held_for_lead")
                 row["outcome"] = "returned"
                 return reply
 
@@ -153,6 +193,8 @@ class Matrix:
                 source_files = {f"source{i}": s for i, s in enumerate(batch["sources"].values())}
 
                 def ask(i, prompt):
+                    if continuation.restricted(prompt):
+                        raise ValueError("restricted_freehand_input")
                     return call(f"shell_{i}", lambda: model(i, prompt, profile), _inputs(batch, False))
 
                 def guest(command, files):
@@ -162,18 +204,20 @@ class Matrix:
                     return returned
 
                 save = None if persist is None else lambda i, event: persist(stage, i, event)
-                result, _ = freehand.cycle(f"{goal}\nStep: {stage}", required, source_files, prior,
+                result, _ = freehand.cycle(f"{task}\nStep: {stage}", required, source_files, text,
                                            ask, guest, trace=trace, persist=save)
             else:
-                job = dict(stage=stage, mode=mode, goal=goal, checks=required.copy(), profile=profile,
+                job = dict(stage=stage, mode=mode, goal=task, checks=required.copy(), profile=profile,
                            sources=batch["sources"], source_coverage=batch["local_index"],
-                           previous=prior, procedure=method.copy())
+                           previous=text, procedure=method.copy())
+                if grouped:
+                    job["operations"] = list(group)
                 reply = call("worker_0", lambda: worker(job), _inputs(batch))
                 if mode == "structured" or stage.startswith("verify_"):
                     seen = reply.get("checks")
                     require(isinstance(seen, dict) and set(seen) == {f"c{i+1}" for i in range(len(required))}
                             and all(isinstance(v, str) and v.strip() for v in seen.values()), "incomplete_checks")
-                result = {k: reply[k] for k in ("finding", "checks", "gap") if k in reply}
+                result = {k: reply[k] for k in ("finding", "checks", "gap", "evidence", "limits") if k in reply}
             require(isinstance(result.get("finding"), str) and result["finding"].strip(), "missing_finding")
             return result
 
@@ -182,6 +226,7 @@ class Matrix:
         ready = (not summary["needs_lead"] and len(rows) == len(stages)
                  and all(r["state"] == "returned" and not r["result"].get("gap") for r in rows))
         report = dict(state="pending_review" if ready else "needs_lead", stages=rows, records=records,
+                      local=local, checks=criteria, inline_group=list(group),
                       subteams=teams, repairs=repairs, shell=tools, coverage=summary, selections=selected)
         report["usage"] = meter(report)
         return report

@@ -58,7 +58,7 @@ Ask only for missing decisions, then show me one verified example.
 https://github.com/lyonixjciskng/UltraCook/blob/main/START_HERE.md
 ```
 
-The [`/ultracook` skill](skills/ultracook/SKILL.md) works with the native subagents your Codex session can use. The [project installer](tools/install_skill.py) previews two files before copying them. You can add a custom executor, a skill folder or a model selector later.
+The [`/ultracook` skill](skills/ultracook/SKILL.md) works with the native subagents your Codex session can use. The [installer](tools/install_skill.py) previews the two core files. Add `--with-ui` for the optional [interface guide](skills/ultracook-ui/SKILL.md). [Check or upgrade an installation](START_HERE.md).
 
 | What you want | Where to start |
 | --- | --- |
@@ -66,9 +66,11 @@ The [`/ultracook` skill](skills/ultracook/SKILL.md) works with the native subage
 | Run a local example without a model account | [Try the Python core](docs/maf13.md) |
 | Connect a durable queue and completion events | [Persistent Ultra Cook](docs/persistent.md) |
 
-## MAF 13.2 · One goal, a different mode at each step
+## Ultra Cook 13.3 · One goal, a different mode at each step
 
-With 13.2, the lead can wait for a worker, verify its reply and choose the next step. A lost response keeps the original assignment open. A confirmed, interrupted read can be recovered once.
+Start ordinary work once with `Matrix.submit`. While the team works, the lead can check a different part of the task. Call `join()` when you need the evidence. A short comparison can share one pass over the inputs. A separate recount checks the result before independent review.
+
+In 13.3, explicit checklists in English and Russian become individual checks. If a role repeats the same finding and defect, the graph offers a different executor or returns the problem to the lead. A follow-up can use a prior answer only when the host verifies its source and allows that transfer. [How ordinary runs work](docs/ordinary.md) · [Что изменилось по-русски](docs/ordinary.ru.md)
 
 Ultra Cook now makes a fresh choice before each eligible step. A team can investigate a problem in parallel, a single specialist can draft a fix, and a structured check can catch an omission. The lead keeps the goal and owns the final change.
 
@@ -84,19 +86,20 @@ From a fresh virtual environment in the repository root, try the local example.
 ```sh
 python -m pip install .
 python -m maf13
+python -m maf13 --ordinary
 python -m maf13 --persistent
 python -m maf13 --mismatch
 ```
 
-The last command substitutes a different rule ID while keeping the counts equal. Exit code 2 is expected. All three examples run without model calls.
+The last command substitutes a different rule ID while keeping the counts equal. Exit code 2 is expected. All examples run without model calls.
 
 [Connect the stage selector, Freehand and Persistent](docs/maf13.md) · [Agent instructions](AGENTS.md) · [Test cases](tests/test_maf13.py)
 
-Version 13.2 tracks **which sources reached each worker**, how many tokens a step used and which requirements are still open. The selector considers quality before cost and keeps missing measurements unknown. [Release notes](CHANGELOG.md) · [API guide](docs/maf13.md) · [Nine Rust modules](rust/README.md)
+Ultra Cook tracks **which sources reached each worker**, how many tokens a step used and which requirements are still open. The selector considers quality before cost and keeps missing measurements unknown. [Release notes](CHANGELOG.md) · [API guide](docs/maf13.md) · [Nine Rust modules](rust/README.md)
 
 ## What ships here
 
-Ultra Cook is the portable core of MAF 13.2, a modular system for Codex. The diagram shows the full workflow. For each step the matrix considers **who should act, what they need to see and how the work will be checked**. It can leave a simple job with the lead or split a larger job across specialists.
+Ultra Cook is the portable core of MAF 13.3, a modular system for Codex. The diagram shows the full workflow. For each step the matrix considers **who should act, what they need to see and how the work will be checked**. It can leave a simple job with the lead or split a larger job across specialists.
 
 [Русский](README.ru.md) · [Twelve milestones](docs/history.md) · [Field notes](docs/field-notes.md) · [Connect a host](docs/host.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
 
@@ -116,7 +119,7 @@ The lead keeps the goal. The matrix decides how to execute one step. The lead sl
 
 For example, one worker might compare the number of rules in two catalogs. Another finds that a rule was replaced even though the counts match. The lead keeps the valid count and sends the membership discrepancy back for correction.
 
-**What ships here.** The [13.2 Board](src/maf13/board.py) tracks coverage, waits for events, checks recovery evidence and [recommends a next step](src/maf13/progress.py). Your host supplies worker access, observation and independent review. Jev is optional. [Try the local example](docs/persistent.md).
+**What ships here.** The [Persistent board](src/maf13/board.py) tracks coverage, waits for events, checks recovery evidence and [recommends a next step](src/maf13/progress.py). Your host supplies worker access, observation and independent review. Jev is optional. [Try the local example](docs/persistent.md).
 
 ## What the skill does
 

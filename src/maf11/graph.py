@@ -1,8 +1,11 @@
 """Bounded fan-out, independent branch scoring, targeted repair, then lead handoff."""
 from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
 import json
 import re
 import time
+
+from .criteria import acceptance_checks
 
 ROLES={
     "sources": "Привяжи каждый существенный факт к источнику и точной строке либо фрагменту. Отдели отсутствующие данные.",
@@ -91,8 +94,35 @@ def parse(text,role,expected):
             raise ValueError("unexplained_defect")
     return items
 
-def execute(spec, select, invoke):
+def _repair_options(problem, node, records, fixes, can_add):
+    if problem["issue"] in {"blocked", "unsafe"}:
+        return ["lead"]
+    prior = next((r for r in reversed(records) if r["role"] == node["role"]
+                  and r["round"] < node["round"] and r["outcome"] == "returned"), None)
+    if prior and node["output"] == prior["output"] and any(
+        f["owner"] == prior["key"] and f["issue"] == problem["issue"]
+        and f["fix"].split() == problem["fix"].split() for f in fixes
+    ):
+        return ["replace", "lead"]
+    return ["repair", "replace"] + (["add"] if can_add else []) + ["lead"]
+
+
+def _can_share(policy, role, fix, previous):
+    """The host approves the exact correction payload for its recipient."""
+    if not callable(policy):
+        return policy is True
+    try:
+        text = json.dumps(dict(fix=fix, previous=previous), ensure_ascii=False)
+        return policy(role, text) is True
+    except Exception:
+        return False
+
+
+def execute(spec, select, invoke, *, extract_checks=True):
     choices=offers(spec)
+    if choices and extract_checks:
+        spec = dict(spec, checks=acceptance_checks(spec["text"], spec.get("checks", ())))
+    transfer = spec.get("allow_previous", True)
     votes=[]
     records=[]
     edges=[]
@@ -100,7 +130,7 @@ def execute(spec, select, invoke):
     def pick(name,axis,options,role="lead",stage="plan",issue="none",default=None):
         features={k:spec[k] for k in ("kind","domain","flags")}
         features.update(role=role,stage=stage,size=width,issue=issue)
-        vote=select(name,axis,features,options,default or options[0])
+        vote=select(name,axis,features,options.copy(),default or options[0])
         if vote["choice"] not in options:raise ValueError("unavailable_choice")
         votes.append(dict(vote,key=name,axis=axis,role=role,stage=stage,issue=issue))
         return vote["choice"]
@@ -152,7 +182,8 @@ def execute(spec, select, invoke):
         if branches:packet["branches"]=branches
         start=time.perf_counter_ns()
         try:
-            raw=invoke(node,packet,CHECK if branches else REPORT)
+            # A callback cannot modify the stored finding or the next role's input.
+            raw=invoke(node.copy(),deepcopy(packet),deepcopy(CHECK if branches else REPORT))
             if raw.get("status")!="returned":raise ValueError("unresolved")
             output=parse(raw["text"],node["role"],branches)
             return dict(node,started=start,ended=time.perf_counter_ns(),outcome="returned",output=output,
@@ -178,6 +209,11 @@ def execute(spec, select, invoke):
     extra_check=False
     for round_no in range(3):
         if any(node["outcome"]!="returned" for node in latest.values()):break
+        for node in latest.values():
+            if node.get("held"):
+                escalated.add(node["role"])
+                node.update(coverage="structure_only", issue="held")
+        if escalated:break
         branches={role:node["output"] for role,node in latest.items()}
         judge=launch(assignment("quality",round_no),branches)
         records.append(judge)
@@ -190,12 +226,11 @@ def execute(spec, select, invoke):
                 escalated.add(rating["role"])
                 node.update(coverage="structure_only",issue="held")
                 continue
-            if rating["role"] in escalated:continue
             node["coverage"]="content"
             node.update(score=rating["score"],issue=rating["issue"])
             if rating["issue"]!="none":problems.append(rating)
+        if escalated:break
         if not problems:
-            if escalated:break
             options=["join","escalate"]
             if not extra_check and round_no<2 and min(row["score"] for row in judge["output"])<90:
                 options.insert(1,"inspect")
@@ -212,28 +247,43 @@ def execute(spec, select, invoke):
         for defect in problems:
             role=defect["role"]
             original=latest[role]
-            action=pick(original["key"]+"_repair","recovery",
-                        ["lead"] if defect["issue"] in {"blocked","unsafe"} else
-                        ["repair","replace"]+(["add"] if pool and len(latest)<4 else [])+["lead"],
-                        role,"revise",defect["issue"])
+            options = _repair_options(defect, original, records, fixes, bool(pool and len(latest)<4))
+            if options != ["lead"] and not _can_share(transfer, role, defect["fix"], original["output"]):
+                action = "lead"
+            else:
+                action=pick(original["key"]+"_repair","recovery",options,role,"revise",defect["issue"])
             fixes.append(dict(defect,action=action,owner=original["key"]))
             if action=="lead":
                 escalated.add(role)
-                continue
+                break
+            previous=original["output"]
             if action=="add":
                 extra=pick(original["key"]+"_extra","focus",pool,role,"revise",defect["issue"])
+                if not _can_share(transfer, extra, defect["fix"], previous):
+                    fixes[-1]["action"]="lead"
+                    escalated.add(role)
+                    break
                 pool.remove(extra)
                 add=assignment(extra,round_no+1)
-                latest[extra]=launch(add,fix=defect["fix"],previous=original["output"])
+                latest[extra]=launch(add,fix=defect["fix"],previous=previous)
                 records.append(latest[extra])
                 edges.append([judge["key"],add["key"],"support"])
+                if latest[extra]["outcome"]!="returned":break
+                if latest[extra].get("held"):
+                    escalated.add(extra)
+                    latest[extra].update(coverage="structure_only", issue="held")
+                    break
+                previous=[previous,latest[extra]["output"]]
+                if not _can_share(transfer, role, defect["fix"], previous):
+                    escalated.add(role)
+                    break
             node=assignment(role,round_no+1,prior=original,change=action=="replace")
-            previous=original["output"] if action!="add" else [original["output"],latest[extra].get("output")]
             latest[role]=launch(node,fix=defect["fix"],previous=previous)
             records.append(latest[role])
             edges.append([judge["key"],node["key"],"specific_fix"])
+            if latest[role]["outcome"]!="returned":break
             changed=True
-        if not changed:break
+        if escalated or not changed:break
     if escalated or state!="ready":next_step="escalate"
     edges.append([records[-1]["key"],"lead","integration"])
     return dict(mode="team",state=state,votes=votes,records=records,edges=edges,overlap=concur,

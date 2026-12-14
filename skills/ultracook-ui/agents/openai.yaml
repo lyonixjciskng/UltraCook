@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ultra Cook UI"
+  short_description: "Новый интерфейс, референс и проверка сценария"
+  default_prompt: "Примени $ultracook-ui к задаче этого чата."
