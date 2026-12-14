@@ -1,6 +1,14 @@
 # Changelog
 
-## [13.1.0](https://github.com/lyonixjciskng/UltraCook/releases/tag/v13.1.0) · 2026-12-14
+## [13.2.0](https://github.com/lyonixjciskng/UltraCook/releases/tag/v13.2.0) · 2026-12-14
+
+- Port Persistent waiting and continuation decisions to [the public API](docs/maf13.md). Run `python -m maf13 --persistent` for the offline example.
+- Let a host recover one interrupted read after checking the original assignment, dependencies and evidence. Keep unknown effects open and reconcile late answers.
+- Bind grouped source names to their stated folders. Report ambiguous and out-of-scope references before dispatch.
+- Avoid rewriting unchanged board state. Retry only transient file access failures.
+- Existing boards can be reopened. Older reservations without a saved assignment cannot be recovered automatically. Keep board files, replies and evidence private.
+
+## [13.1.0](https://github.com/lyonixjciskng/UltraCook/tree/v13.1.0) · 2026-12-14
 
 - Ship [MAF 13.1](docs/maf13.md) as `maf13` with stage-specific context windows and a local delivery map. Uncovered inputs return to the lead.
 - Learn from separately assessed assignments and compare cost, retries and elapsed time within the same project and task family. Unknown measurements stay unknown.

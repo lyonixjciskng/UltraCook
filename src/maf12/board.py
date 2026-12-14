@@ -70,6 +70,10 @@ def atomic(path,row):
     finally:tmp.unlink(missing_ok=True)
 
 class Board:
+    _lock = staticmethod(task_lock)
+    _write = staticmethod(atomic)
+    _read = staticmethod(read)
+
     def __init__(self,root,owner,start,observe,*,authorize):
         self.authorize=authorize
         self.root,self.owner,self.start,self.observe=root,dict(owner),start,observe
@@ -78,15 +82,15 @@ class Board:
              and re.fullmatch("[a-f0-9]{32}",owner["parent"]),"unsafe_parent")
         need(root.is_dir() and Path(owner["workspace"]).is_absolute(),"unsafe_workspace")
         self.file,self.lock=root/"board.json",root/"board.lock"
-        with task_lock(self.lock):
+        with self._lock(self.lock):
             if not self.file.exists():
-                atomic(self.file,dict(owner=self.binding,revision=owner["revision"],mode="running",steps=[]))
+                self._write(self.file,dict(owner=self.binding,revision=owner["revision"],mode="running",steps=[]))
             state=self._load()
             need(state["revision"]<=owner["revision"],"stale_controller")
             if state["revision"]<owner["revision"]:
                 state["revision"]=owner["revision"]
                 if state["mode"]=="finished":state["mode"]="running"
-                atomic(self.file,state)
+                self._write(self.file,state)
 
     def _identity(self):
         return {k:self.owner[k] for k in ("parent","session_id","turn_id","workspace")}
@@ -105,23 +109,28 @@ class Board:
             if row["state"]=="accepted":self._detail(row)
 
     def _load(self):
-        state=read(self.file)
+        state=self._read(self.file)
         need(state["owner"]==self.binding,"foreign_controller")
         return state
+
+    def _merge_observation(self,row,report):
+        if row["state"]=="unknown" and (
+            report["state"] not in TERMINAL-{"unknown"} or
+            not re.fullmatch("[a-f0-9]{32}",report.get("case",""))
+        ):
+            return row
+        return dict(row,**{k:v for k,v in report.items()
+                           if k in {"case","state","witness","error","artifact","sha256"}})
 
     def _current(self):
         state=self._load()
         need(state["revision"]==self.owner["revision"],"stale_controller")
-        for row in state["steps"]:
+        changed=False
+        for i,row in enumerate(state["steps"]):
             if row["state"] in TERMINAL-{"unknown"}:continue
             report=self.observe(row["key"])
             if report:
                 if report.get("binding") != row["binding"]:
-                    continue
-                if row["state"]=="unknown" and (
-                    report["state"] not in TERMINAL-{"unknown"} or
-                    not re.fullmatch("[a-f0-9]{32}",report.get("case",""))
-                ):
                     continue
                 need(report["state"] in TERMINAL|{"running","reserved"},"invalid_state")
                 if report["state"]=="accepted":
@@ -129,12 +138,15 @@ class Board:
                          re.fullmatch("[a-f0-9]{64}",report.get("witness","")) and
                          isinstance(report.get("result"),str) and
                          key_of(report["result"]) == report.get("sha256"),"missing_review")
-                row.update({k:v for k,v in report.items() if k in {"case","state","witness","error","artifact","sha256"}})
-                atomic(self.file,state)
+                updated=self._merge_observation(row,report)
+                if updated!=row:
+                    state["steps"][i]=updated
+                    changed=True
+        if changed:self._write(self.file,state)
         return state
 
     def status(self,key=None):
-        with task_lock(self.lock):
+        with self._lock(self.lock):
             state=self._current()
             if key is None:
                 return dict(parent=self.owner["parent"],revision=state["revision"],mode=state["mode"],steps=state["steps"])
@@ -151,7 +163,16 @@ class Board:
     def dispatch(self,key,task,check,*,after=(),outputs=(),profile="default",corrects=None):
         return self._dispatch(key,task,check,after,outputs,profile,corrects)
 
-    def _dispatch(self,key,task,check,after,outputs,profile,corrects,criteria=None):
+    def _admit(self,state,rows,idea,spec):
+        need(not any(s["idea"]==idea for s in rows.values()),"duplicate_step")
+        need(all(s["state"] in TERMINAL-{"unknown"} for s in rows.values()),"pending_or_unknown")
+
+    def _reserve(self,state,row,spec):
+        state["steps"].append(row)
+        self._write(self.file,state)
+
+    def _dispatch(self,key,task,check,after,outputs,profile,corrects,criteria=None,
+                  *,independent=False,recovery_of=None):
         need(KEY.fullmatch(key) and key not in {"aux","con","nul","prn"},"invalid_step")
         need(not self.owner["protected"],"protected_parent")
         need(isinstance(profile,str) and KEY.fullmatch(profile),"invalid_profile_alias")
@@ -166,17 +187,18 @@ class Board:
         spec=dict(**self.binding,key=key,task=task,check=check,after=list(after),outputs=list(outputs),profile=profile,corrects=corrects)
         if criteria is not None:
             spec["criteria"]=dict(criteria)
+        if independent:spec["independent"]=True
+        if recovery_of:spec["recovery_of"]=recovery_of
         signature=fingerprint(spec)
         idea=key_of(" ".join(task.casefold().split()))
-        with task_lock(self.lock):
+        with self._lock(self.lock):
             state=self._current()
             rows={s["key"]:s for s in state["steps"]}
             if key in rows:
                 need(rows[key]["signature"]==signature,"step_conflict")
                 return self._detail(rows[key])
             need(state["mode"]=="running","controller_inactive")
-            need(not any(s["idea"]==idea for s in rows.values()),"duplicate_step")
-            need(all(s["state"] in TERMINAL-{"unknown"} for s in rows.values()),"pending_or_unknown")
+            self._admit(state,rows,idea,spec)
             if corrects:
                 old=rows.get(corrects)
                 need(old and old["state"] in ("failed","rejected","unverified","blocked") and
@@ -194,27 +216,26 @@ class Board:
                      after=list(after),outputs=list(outputs),profile=profile,corrects=corrects)
             if criteria is not None:
                 row["covers"]=sorted(criteria)
-            state["steps"].append(row)
-            atomic(self.file,state)
+            self._reserve(state,row,spec)
             try:self.start(spec)
             except Exception:
                 row["state"]="unknown"
-                atomic(self.file,state)
+                self._write(self.file,state)
                 raise
             return row
 
     def control(self,action):
-        with task_lock(self.lock):
+        with self._lock(self.lock):
             state=self._current()
             need(state["mode"] not in {"finished","cancelled"},"closed")
             state["mode"]={"pause":"paused","resume":"running","cancel":"cancelled"}[action]
-            atomic(self.file,state)
+            self._write(self.file,state)
             return state["mode"]
 
     def finish(self):
-        with task_lock(self.lock):
+        with self._lock(self.lock):
             state=self._current()
             self._validate_finish(state)
             state["mode"]="finished"
-            atomic(self.file,state)
+            self._write(self.file,state)
             return state["mode"]

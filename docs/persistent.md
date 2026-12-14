@@ -26,14 +26,14 @@ To reproduce the mismatch with the [local example](../src/maf13/__main__.py), us
 | Native collaboration | [Skill instructions](../skills/ultracook/SKILL.md) for delegation, checking and integration | Available Codex subagents, allowed inputs and the actual worker sessions |
 | Step selection | [Matrix](../src/maf13/stages.py), [routing](../src/maf12/routing.py) and [team graph](../src/maf11/graph.py) | Approved worker profiles, optional selector, tools and context |
 | Durable handoff | [Board](../src/maf13/board.py) with reservations, dependencies and requirements linked to accepted steps | Private state directory, trusted identity, authorization, launch and observation callbacks |
-| Waiting and recovery | The board can be reopened and queried by step key | A completion signal, a waiting host, evidence of interruption and recovery rules |
+| Waiting and recovery | [Waiter](../src/maf13/wake.py), [continuation](../src/maf13/progress.py) and [one linked recovery](../src/maf13/recovery.py) | A trusted completion signal, worker observation, interruption evidence and recovery permission |
 | Acceptance | [AIOPS-100 validation and closeout](closeout.en.md) | An independently authorized reviewer and trusted evidence for this revision |
 
 Keep the portable API and your host’s commands separate. The Python package installs `maf13`, `maf12`, `maf11` and `aiops`. The maintainer’s `maf persist` command, Codex hooks, decision-provider account and machine-specific state are outside this distribution.
 
 ## What happens at a checkpoint
 
-On the maintainer’s MAF 13.2 host, a worker publishes its outcome before the waiting call returns. Windows directory notifications wake the listener. It verifies the original assignment, step result and review evidence. A live call can wait without the model scheduling repeated status requests. An app that has been closed or a conversation stopped by its owner stays stopped.
+A worker publishes its outcome before the waiting call returns. Windows directory notifications wake the listener. Other platforms check file state periodically. The host verifies the assignment, response and review evidence. Waiting stays inside an active call. Closing the application or stopping the chat ends that call.
 
 For an eligible accepted step, a selector such as Jev can recommend a next action from a small permitted set. The host sends categories and options. A local rule handles abstention or unavailability.
 
@@ -44,9 +44,11 @@ For an eligible accepted step, a selector such as Jev can recommend a next actio
 | `improve` | Address a demonstrated defect within the original goal. |
 | `conclude` | Check all requirements and deliverables before requesting final review. |
 
-**When a reply disappears**, look up the original job. A late result must pass the same checks. On the maintainer’s host, one recovery attempt is possible for a confirmed, interrupted read with verified absence of side effects. An unresolved effect blocks replay and completion. The portable Board leaves those determinations to the host.
+**When a reply disappears**, look up the original job. A late result must pass the same checks. The host can authorize one linked recovery for a confirmed, interrupted read with no side effects. An unresolved effect blocks replay and completion.
 
 ## Check your integration
+
+Run `python -m maf13 --persistent` to see the lead move from `advance` to `conclude`. Add `--mismatch` to see the second step stop with exit code 2. See [the attached call example](maf13.md#wait-for-a-result-in-132).
 
 Start with the [Board contract](maf13.md) and its [tests](../tests/test_maf13.py). Run the following from the repository root in an environment with the core installed.
 

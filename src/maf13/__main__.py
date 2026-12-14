@@ -4,11 +4,13 @@ import json
 
 from aiops100.validation import RESOURCES, read_json
 from maf11.storage import Ephemeral
-from . import Matrix
+from . import Matrix, __version__
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version=__version__)
+    parser.add_argument("--persistent", action="store_true", help="run the two-step local Persistent board")
     parser.add_argument("--mismatch", action="store_true", help="change one ID in memory")
     args = parser.parse_args(argv)
     sources = {}
@@ -18,6 +20,10 @@ def main(argv=None):
         if args.mismatch and lang == "ru":
             ids[-1] = "DEMO-CHANGED"
         sources[lang] = "\n".join(ids)
+
+    if args.persistent:
+        from .persistent_demo import run
+        return run(sources)
 
     def worker(job):
         left, right = ([line.split(": ", 1)[1] for line in job["sources"][name].splitlines()]
@@ -33,7 +39,7 @@ def main(argv=None):
     report = matrix.run(["compare", "verify_grounding", "independent"],
                         "Compare the catalogs", ["The same unique IDs must occur in both."],
                         worker=worker, sources=sources, skill="table_skill")
-    print("Ultra Cook 13.1 / local catalog check / no model calls")
+    print("Ultra Cook 13.2 / local catalog check / no model calls")
     for step in report["stages"]:
         detail = step["result"]["finding"] if "result" in step else step["error"]
         if step["stage"] != "independent":

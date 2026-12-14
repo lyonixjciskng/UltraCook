@@ -28,6 +28,8 @@ Keep the goal, latest revision and success criteria with the lead. Check existin
 
 Use the active host's documented interface. In a verified MAF 13.2 Persistent session, start with `maf persist status`. Match the current parent and revision. Use `maf persist run` with that parent, a unique key, the task and a check. Link requirements with `--covers`. Declare outputs individually. Keep the same call open for the result. Reattach to a live step with `maf persist status --parent PARENT --key STEP --follow` using real values. If an outcome is unknown, reconcile it before any retry. Only use recovery when explicitly confirmed safe by the host. Check the original goal and remaining requirements before `maf persist finish`.
 
+For the portable Python 13.2 integration, use the authorized host's `run_step` and `Board.follow` interface when available. Resolve grouped source names in the specified folder. If more than one folder fits, keep the choice with the lead. Never substitute a same-named file. Only a trusted host can confirm an interrupted, effect-free read and authorize one linked recovery. A stopped worker alone is insufficient proof.
+
 An event only signals that something changed. A suggestion to conclude cannot approve a deliverable. A portable Python Board needs a host to implement launch, observation and independent verification.
 
 ## Report what happened
