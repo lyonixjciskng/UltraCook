@@ -48,9 +48,34 @@ I spent all three months yelling at the agents just like before, trying to get t
 
 Now I can just type **“ultra cook”**.
 
+## MAF 12 · One goal, a different mode at each step
+
+Ultra Cook now makes a fresh choice before each eligible step. A team can investigate a problem in parallel, a single specialist can draft a fix, and a structured check can catch an omission. The lead keeps the goal and owns the final change.
+
+| Mode | How it works |
+| --- | --- |
+| **Freehand** | A worker proposes one isolated shell command at a time. It can rewrite its working notes between calls. |
+| **Guided** | One worker receives the goal, checks, admitted sources and previous finding. |
+| **Structured** | The worker returns an observation for every check. A missing observation stops the sequence. |
+| **Swarm** | The team graph assigns independent roles, reviews their work and reruns the branch that needs repair. |
+
+From a fresh virtual environment in the repository root, try the local example.
+
+```sh
+python -m pip install .
+python -m maf12
+python -m maf12 --mismatch
+```
+
+The last command substitutes a different rule ID while keeping the counts equal. Exit code 2 is expected. Neither example calls a model.
+
+[Connect the stage selector, Freehand and Persistent](docs/maf12.md) · [Agent instructions](AGENTS.md) · [Test cases](tests/test_maf12.py)
+
+[Persistent](src/maf12/board.py) records a step before dispatch. If the reply is lost, the lead can check the original work without sending it twice. The host supplies the selector, workers, isolated execution environment and independent reviewer. The Python package retains the MAF 11 interfaces and all nine [Rust modules](rust/README.md) remain available in the source checkout.
+
 ## What ships here
 
-Ultra Cook is the portable core of MAF 11, a modular system for Codex. The diagram shows the full workflow. For each step the matrix considers **who should act, what they need to see and how the work will be checked**. It can leave a simple job with the lead or split a larger job across specialists.
+Ultra Cook is the portable core of MAF 12, a modular system for Codex. The diagram shows the full workflow. For each step the matrix considers **who should act, what they need to see and how the work will be checked**. It can leave a simple job with the lead or split a larger job across specialists.
 
 [Русский](README.ru.md) · [Twelve milestones](docs/history.md) · [Field notes](docs/field-notes.md) · [Connect a host](docs/host.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
 
@@ -86,6 +111,7 @@ Ultra Cook connects step-by-step routing, replaceable worker and memory interfac
 
 | Project | Where it contributed |
 | --- | --- |
+| [Microsoft FreeHand](https://github.com/microsoft/FreeHand) | Inspired the single-shell loop, editable notes and usage meter. [Our implementation](src/maf12/freehand.py) keeps the task and checks separate from the editable notes. |
 | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | The first local integration used its Python SDK for agent workflows. This edition runs the [Ultra Cook graph](src/maf11/graph.py). |
 | [Harness² · Google Research](https://github.com/google-research/harness2) | Inspired the comparison of candidate workflows against a baseline. Our [Rust experiment runner](rust/experiments/src/main.rs) tests a change and exercises rollback on local fixtures. |
 | [Elephant-Goldfish Model · Google](https://github.com/google/elephant-goldfish-model) | Informed the development practice of pairing a lead that retains context with a fresh reviewer. |
@@ -96,7 +122,7 @@ Ultra Cook connects step-by-step routing, replaceable worker and memory interfac
 
 The local examples use the bundled AIOPS-100 code and require no hosted model or external orchestration service. See the [Python dependencies](pyproject.toml), [Rust lockfile](rust/Cargo.lock) and [license notices](LICENSE).
 
-## 01 · Run the team graph
+## 01 · Run the underlying MAF 11 team graph
 
 From the repository root in a fresh Python 3.12+ virtual environment, install the package. The examples use local Python workers and need no API key.
 
@@ -155,11 +181,11 @@ The [journal](src/maf11/journal.py) is a reusable callback adapter. The example 
 
 ## What we have tested
 
-In [two real tasks](docs/field-notes.md), the maintainer's Codex host reran just the logic check in one case and returned restricted evidence to the lead in the other. A separate reviewer accepted both final outputs. Those trials covered the team graph. End-to-end recovery with a live Persistent lead remains an open test.
+In [two real tasks](docs/field-notes.md), the maintainer's Codex host reran just the logic check in one case and returned restricted evidence to the lead in the other. A separate reviewer accepted both final outputs. Those trials covered the team graph. A later host trial completed one live Persistent assignment and separate reviews of the child and parent. Recovery from arbitrary outages is still an open test.
 
 The [development history](docs/history.md) covers twelve local milestones, including two incomplete snapshots and a rollback.
 
-The portable distribution includes the graph, storage, verification CLI, English and Russian procedures, and [the offline example](src/maf11/__main__.py). The example uses deterministic Python functions. Model names in its trace show routing choices. A live Codex host provides its own authorized callbacks, permissions and reviewer. Machine configuration, private history and provider credentials stay outside this repository.
+The portable distribution includes stage routing, the graph, storage, verification CLI, English and Russian procedures, and [the offline example](src/maf11/__main__.py). The example uses deterministic Python functions. Model names in its trace show routing choices. A live Codex host provides its own authorized callbacks, permissions and reviewer. Machine configuration, private history and provider credentials stay outside this repository.
 
 ## Use it in maintenance
 

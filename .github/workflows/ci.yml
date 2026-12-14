@@ -35,6 +35,15 @@ jobs:
       - run: python -m pip install .
       - run: aiops validate-bundle
       - run: python -m unittest discover -s tests -v
+      - run: python -m maf12
+      - name: Check that equal counts with different IDs block handoff
+        shell: python
+        run: |
+          import subprocess, sys
+          result = subprocess.run([sys.executable, "-m", "maf12", "--mismatch"],
+                                  capture_output=True, text=True)
+          if result.returncode != 2 or "catalog_mismatch" not in result.stdout or "handoff only" in result.stdout:
+              sys.exit(result.stderr or "Unexpected MAF 12 result")
       - run: python -m maf11.context
       - run: python examples/context_report.py report.html
       - run: python -m maf11 --case clean

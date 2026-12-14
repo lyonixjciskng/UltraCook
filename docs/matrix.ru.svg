@@ -4,7 +4,7 @@
 <rect width="1240" height="796" rx="22" fill="#0d0d11"/>
 <g font-family="Inter, 'Segoe UI', Arial, sans-serif">
 <text x="36" y="67" font-size="38" font-weight="600" letter-spacing="-1" fill="#fbfaff">Как работает матрица</text>
-<text x="1204" y="64" text-anchor="end" font-family="Consolas, monospace" font-size="24" letter-spacing="1.5" fill="#b993ff">MAF 11</text>
+<text x="1204" y="64" text-anchor="end" font-family="Consolas, monospace" font-size="24" letter-spacing="1.5" fill="#b993ff">MAF 12</text>
 <g fill="none" stroke="#bbb9c8" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
 <path d="M325 195H380 M369 184L380 195 369 206 M857 195H912 M901 184L912 195 901 206"/>
 <path d="M987 288V579 M976 568L987 579 998 568"/>

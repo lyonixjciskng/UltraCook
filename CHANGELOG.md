@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## Ultra Cook · MAF 12 · 12.1.0rc1
+
+- Add a [per-stage matrix](docs/maf12.md) with scoped history and four modes. The host can offer Freehand, Guided, Structured and Swarm as capabilities allow.
+- Add an isolated shell adapter, a portable Persistent board and case-bound recovery checks. Models, credentials and guest images stay outside the package.
+- Keep the `maf11` imports and command for existing integrations. Use `maf12` to try the new stage runner.
+
+## MAF 11 · native extension
 
 - Add a locked [Rust workspace](rust/README.md) with nine tools and a Python adapter. The optional native review checks a correction against the source bytes and rejects a stale file.
 - Support workspace builds and isolated data directories for memory and experiments. Reject incomplete connector claims and mismatched completions.

@@ -1,5 +1,15 @@
 # How the maintainer uses the harness
 
+## MAF 12 · 14 December 2026
+
+On the maintainer’s installation, a calculation requested in ordinary language went through Freehand, Guided and Structured before an independent review. The selector used the authorized fallback when the primary account had insufficient balance. A shell command ran inside a disposable Linux VM. A separate table check selected Swarm and sent one branch back twice. Those are behavior checks on individual tasks, not comparative performance measurements.
+
+A Persistent lead assigned a calculation to an ordinary worker, read the checked result and closed the queue. The parent and child had separate reviews. A fully read-only coordinator could not write the queue lock. The successful run used the existing profile with journal write access.
+
+The public [stage runner](maf12.md) uses host callbacks. The included CLI exercises local catalog data. It does not configure a live account.
+
+## MAF 11 · original trials
+
 The maintainer ran two previously encountered tasks on the same MAF 11 build in Codex on 13 December 2026. The host requested GPT-6.3 Astra for the lead. The observed specialist and branch-review slots used GPT-6.2 Sol at medium effort. The lead read the team report in both runs.
 
 ## What happened when the reviewer found a gap

@@ -30,6 +30,10 @@ The first integration used Microsoft Agent Framework. The portable implementatio
 - **Inventory Δ** is added / changed / removed paths across the full file lists. A change of packaging resets the comparison. Counts say nothing about quality or lines of code.
 - Each of the five later manifests records its predecessor digest back to V7. The [sanitized index](history.json) reports local measurements. Private source trees and trial records stay with the maintainer. These measurements do not establish adoption or an independent audit.
 
+## MAF 12 · routing the work one step at a time
+
+The next release added [four execution modes and a persistent queue](maf12.md). Earlier snapshots in the table cover the development of MAF 11. The native extension and stage runner have a separate, public Git history.
+
 ## Check the idea yourself
 
 Run the [examples](../README.md) or inspect the [process-exit regression test](../tests/test_journal.py). The [field notes](field-notes.md) describe two live maintenance trials and what they did and did not verify.
