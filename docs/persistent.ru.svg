@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="812" viewBox="0 0 1240 812" role="img" aria-labelledby="heading desc">
+<title id="heading">Persistent Ultra Cook</title>
+<desc id="desc">Ведущий ставит цель. Очередь резервирует шаг, матрица назначает работу. Событие будит ведущего. После проверки доказательств он продолжает работу или передаёт итог независимому проверяющему.</desc>
+<rect width="1240" height="812" rx="22" fill="#0d0d11"/>
+<g font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<text x="37" y="65" font-size="39" font-weight="600" letter-spacing="-1.1" fill="#fff">Persistent /<tspan fill="#ad7aff">Ultra</tspan> Cook</text>
+<text x="1202" y="61" text-anchor="end" font-family="Consolas,monospace" font-size="23" letter-spacing="1.5" fill="#c6a9ff">ХОСТ MAF 13.2</text>
+<g transform="translate(36 100)">
+<rect width="332" height="174" rx="20" fill="#19191f" stroke="#3b3b44" stroke-width="2"/>
+<path transform="translate(22 18) scale(1.48)" d="M3 4H21V17H11L6 21V17H3Z M7 9L10 11.5 7 14 M13 14H17" stroke="#c8c6d3" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="309" y="45" text-anchor="end" font-size="22" font-weight="400" fill="#a3a3b0" font-family="Consolas,monospace">01</text>
+<text x="22" y="88" text-anchor="start" font-size="30" font-weight="600" fill="#f8f7ff" letter-spacing="-.5">Ведущий</text>
+<text x="22" y="124" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">Хранит цель и</text>
+<text x="22" y="152" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">критерии готовности</text>
+</g>
+<g transform="translate(454 100)">
+<rect width="332" height="174" rx="20" fill="#19191f" stroke="#3b3b44" stroke-width="2"/>
+<path transform="translate(22 18) scale(1.48)" d="M4 3H20V9H4Z M4 14H12V20H4Z M16 17L18 19 22 14" stroke="#c8c6d3" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="309" y="45" text-anchor="end" font-size="22" font-weight="400" fill="#a3a3b0" font-family="Consolas,monospace">02</text>
+<text x="22" y="88" text-anchor="start" font-size="30" font-weight="600" fill="#f8f7ff" letter-spacing="-.5">Очередь</text>
+<text x="22" y="124" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">Резервирует шаг</text>
+<text x="22" y="152" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">до отправки</text>
+</g>
+<g transform="translate(872 100)">
+<rect width="332" height="174" rx="20" fill="#21182f" stroke="#8f5cda" stroke-width="2"/>
+<path transform="translate(22 18) scale(1.48)" d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 17.5H21 M17.5 14V21" stroke="#b589ff" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="309" y="45" text-anchor="end" font-size="22" font-weight="400" fill="#c9aaff" font-family="Consolas,monospace">03</text>
+<text x="22" y="88" text-anchor="start" font-size="30" font-weight="600" fill="#c9aaff" letter-spacing="-.5">Матрица</text>
+<text x="22" y="124" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">Выбирает исполнителей,</text>
+<text x="22" y="152" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">контекст и проверки</text>
+</g>
+<g transform="translate(872 392)">
+<rect width="332" height="174" rx="20" fill="#21182f" stroke="#8f5cda" stroke-width="2"/>
+<path transform="translate(22 18) scale(1.48)" d="M2 12H7L10 4 14 20 17 12H22" stroke="#b589ff" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="309" y="45" text-anchor="end" font-size="22" font-weight="400" fill="#c9aaff" font-family="Consolas,monospace">04</text>
+<text x="22" y="88" text-anchor="start" font-size="30" font-weight="600" fill="#c9aaff" letter-spacing="-.5">Событие</text>
+<text x="22" y="124" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">Сигнал завершения.</text>
+<text x="22" y="152" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">Ведущий просыпается</text>
+</g>
+<g transform="translate(454 392)">
+<rect width="332" height="174" rx="20" fill="#19191f" stroke="#3b3b44" stroke-width="2"/>
+<path transform="translate(22 18) scale(1.48)" d="M3 11a8 8 0 1 1 16 0 8 8 0 1 1-16 0 M17 17L22 22 M7 11L10 14 15 8" stroke="#c8c6d3" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="309" y="45" text-anchor="end" font-size="22" font-weight="400" fill="#a3a3b0" font-family="Consolas,monospace">05</text>
+<text x="22" y="88" text-anchor="start" font-size="30" font-weight="600" fill="#f8f7ff" letter-spacing="-.5">Проверка</text>
+<text x="22" y="124" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">Сверяет результат,</text>
+<text x="22" y="152" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">задание и квитанцию</text>
+</g>
+<g transform="translate(36 392)">
+<rect width="332" height="174" rx="20" fill="#19191f" stroke="#3b3b44" stroke-width="2"/>
+<path transform="translate(22 18) scale(1.48)" d="M6 22V12Q6 6 12 6H21 M17 2L21 6 17 10 M6 18Q6 14 12 14H21 M17 10L21 14 17 18" stroke="#c8c6d3" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="309" y="45" text-anchor="end" font-size="22" font-weight="400" fill="#a3a3b0" font-family="Consolas,monospace">06</text>
+<text x="22" y="88" text-anchor="start" font-size="30" font-weight="600" fill="#f8f7ff" letter-spacing="-.5">Что дальше?</text>
+<text x="22" y="124" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">Селектор советует.</text>
+<text x="22" y="152" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">Ведущий решает.</text>
+</g>
+<path d="M385 187h47m-11 -11l11 11 -11 11" stroke="#a5a3b3" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M803 187h47m-11 -11l11 11 -11 11" stroke="#a5a3b3" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M855 479h-47m11 -11l-11 11 11 11" stroke="#a5a3b3" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M437 479h-47m11 -11l-11 11 11 11" stroke="#a5a3b3" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M202 377V291 M191 302L202 291 213 302" stroke="#b589ff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M1038 291V377 M1027 366L1038 377 1049 366" stroke="#b589ff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<text x="229" y="342" text-anchor="start" font-size="23" font-weight="400" fill="#c7a6ff">Новый шаг</text>
+<text x="1011" y="342" text-anchor="end" font-size="23" font-weight="400" fill="#c7a6ff">Ответ готов</text>
+<rect x="463" y="304" width="314" height="56" rx="28" fill="#17161e" stroke="#413a50" stroke-width="1.5"/>
+<path transform="translate(484 314) scale(1.48)" d="M8 5V19 M16 5V19" stroke="#b589ff" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="534" y="340" text-anchor="start" font-size="23" font-weight="500" fill="#ece8f8">Ведущий ждёт</text>
+<path d="M202 581V647 M191 636L202 647 213 636" stroke="#a5a3b3" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<text x="230" y="621" text-anchor="start" font-size="23" font-weight="400" fill="#dad8e3">Все требования закрыты</text>
+<rect x="36" y="662" width="1168" height="114" rx="19" fill="#17171d" stroke="#45414e" stroke-width="2"/>
+<path transform="translate(62 699) scale(1.48)" d="M12 2L21 6V11Q21 18 12 22Q3 18 3 11V6Z M8 12L11 15 16 9" stroke="#b589ff" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="123" y="711" text-anchor="start" font-size="29" font-weight="600" fill="#f9f8ff">Независимая приёмка</text>
+<text x="123" y="746" text-anchor="start" font-size="23" font-weight="400" fill="#c0c0cb">Сверяет итоговый результат с исходной целью</text>
+<text x="1179" y="728" text-anchor="end" font-size="23" font-weight="400" fill="#a3a3b0" font-family="Consolas,monospace">07</text>
+</g></svg>

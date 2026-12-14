@@ -1,5 +1,11 @@
 # Working with Ultra Cook
 
+## If the user gave you this repository to set up
+
+Read [START_HERE.md](START_HERE.md) or [the Russian guide](docs/start.ru.md). Identify the intended project. Use available native Codex subagents by default for parallel work. Ask only for missing choices that affect this task. The [skill](skills/ultracook/SKILL.md) is usable without the Python core. Verify the installed path and observe actual worker returns before reporting that delegation works.
+
+Installing the skill does not provision the maintainer's Persistent host. Check [the host boundary](docs/persistent.md) before assuming that a queue, a reviewer, Jev or an isolated shell is available.
+
 ## Start with the requested result
 
 Identify the goal, the input revision, what must stay unchanged, the permitted actions and the checks that would demonstrate success. Inspect existing work first. Keep unrelated user changes. Only the lead integrates edits. Never modify another project without explicit authorization.

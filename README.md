@@ -48,6 +48,24 @@ I spent all three months yelling at the agents just like before, trying to get t
 
 Now I can just type **“ultra cook”**.
 
+## Give your agent one link
+
+Copy this into the chat where you want to use Ultra Cook.
+
+```text
+Set up Ultra Cook in this project. Use my native Codex workers first.
+Ask only for missing decisions, then show me one verified example.
+https://github.com/lyonixjciskng/UltraCook/blob/main/START_HERE.md
+```
+
+The [`/ultracook` skill](skills/ultracook/SKILL.md) works with the native subagents your Codex session can use. The [project installer](tools/install_skill.py) previews two files before copying them. You can add a custom executor, a skill folder or a model selector later.
+
+| What you want | Where to start |
+| --- | --- |
+| Use the command in your project | [Install and try it with two native workers](START_HERE.md) |
+| Run a local example without a model account | [Try the Python core](docs/maf12.md) |
+| Connect a durable queue and completion events | [Persistent Ultra Cook](docs/persistent.md) |
+
 ## MAF 12 · One goal, a different mode at each step
 
 Ultra Cook now makes a fresh choice before each eligible step. A team can investigate a problem in parallel, a single specialist can draft a fix, and a structured check can catch an omission. The lead keeps the goal and owns the final change.
@@ -84,6 +102,24 @@ Ultra Cook is the portable core of MAF 12, a modular system for Codex. The diagr
 The [portable graph](src/maf11/graph.py) chooses roles, model and reasoning profiles, inputs, skills, tools and corrective actions from the options the host allows. For example, a source check can start with documents. A correction can prioritize the earlier finding and the requested fix. The [host](docs/host.md) connects actual workers, supplies the workflow and enforces independent acceptance.
 
 The [memory module](src/maf11/memory.py) records how choices worked out on comparable tasks. A selector can use that evidence next time without retraining the model.
+
+## Persistent Ultra Cook
+
+The lead keeps the goal. The matrix picks how to do **one step**. While the worker runs, the lead waits for an event. When the result arrives, the lead checks the evidence and decides what still needs work.
+
+![Persistent Ultra Cook. The lead reserves a step, waits for a result, verifies it and either continues or requests an independent final review.](docs/persistent.svg)
+
+For example, one worker might compare the number of rules in two catalogs. Another finds that a rule was replaced even though the counts match. The lead keeps the valid count and sends the membership discrepancy back for correction.
+
+**What ships here.** The portable [MAF 12 Board](src/maf12/board.py) records assignments and rechecks results. The diagram shows the maintainer’s **MAF 13.2 host** with event-driven wake-up, coverage tracking and recovery. [See the integration points and limits](docs/persistent.md).
+
+## What the skill does
+
+- **`/ultracook`** picks up the unfinished task in the current conversation. If the goal is ambiguous, the agent asks one question.
+- **`/ultracook` followed by a task** gives Codex the assignment directly. For independent work it requests native subagents in parallel, checks their returns and integrates the result. A simple task can stay with the lead.
+- **With a connected Persistent host**, the lead tracks requirements across steps and waits for each result. A suggestion to finish still needs verification. If the host is missing, the agent tells you what is available.
+
+In the desktop app select **Ultra Cook** from the slash menu. You can also mention **`$ultracook`** explicitly. [Read the skill](skills/ultracook/SKILL.md) · [Set up a project](START_HERE.md) · [Agent instructions](AGENTS.md)
 
 ## What happens on a real task
 

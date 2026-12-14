@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ultra Cook"
+  short_description: "Delegate in Codex and verify the combined result"
+  default_prompt: "$ultracook"

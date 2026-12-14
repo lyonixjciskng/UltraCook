@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add a project-scoped [Codex skill](skills/ultracook/SKILL.md) and an optional [two-file installer](tools/install_skill.py) with preview and collision checks.
+- Add [agent setup](START_HERE.md) in English and Russian, a native-worker check and the [Persistent Ultra Cook architecture](docs/persistent.md). The portable Python and Rust APIs are unchanged.
+
 ## Ultra Cook · MAF 12 · 12.1.0rc1
 
 - Add a [per-stage matrix](docs/maf12.md) with scoped history and four modes. The host can offer Freehand, Guided, Structured and Swarm as capabilities allow.
