@@ -51,7 +51,7 @@ def offers(spec):
     text=spec["text"].casefold()
     if spec.get("protected") or re.search(r"без (?:помощников|агентов|субагентов|инструментов)|не (?:запускай|используй|привлекай) (?:никаких |других )?(?:агент|помощник|исполнител|субагент)|только (?:этот чат|локально)|no (?:agents|tools)",text):
         return []
-    explicit=spec.get("parallel") or re.search(r"\bswarm\b|(?:mega|giga|ultra)[ -]+cook|ультра[ -]+кук|параллельн|командой агент|независимыми агент|запусти (?:несколько|двух) агент",text)
+    explicit=spec.get("parallel") or re.search(r"\bswarm\b|(?:mega|giga|ultra)[ -]+cook|\bultracook\b|ультра[ -]+кук|параллельн|командой агент|независимыми агент|запусти (?:несколько|двух) агент",text)
     if explicit:
         return ["pair","trio","quad"]
     flags=set(spec["flags"])
@@ -107,7 +107,7 @@ def execute(spec, select, invoke):
     formation=pick("formation","formation",choices,default="pair") if choices else "solo"
     width=SIZE[formation]
     if width==1:return dict(mode="solo",state="solo",votes=votes,records=[],edges=[],overlap=False,branches={})
-    ultra=bool(re.search(r"(?i)\bultra[ -]+cook|ультра[ -]+кук",spec["text"]))
+    ultra=bool(re.search(r"(?i)\bultracook\b|\bultra[ -]+cook|ультра[ -]+кук",spec["text"]))
     pool=roles(spec)
     assigned=[]
     for i in range(width):
@@ -156,7 +156,7 @@ def execute(spec, select, invoke):
             if raw.get("status")!="returned":raise ValueError("unresolved")
             output=parse(raw["text"],node["role"],branches)
             return dict(node,started=start,ended=time.perf_counter_ns(),outcome="returned",output=output,
-                        **{k:raw.get(k) for k in ("thread","turn","archived","skill","evidence","started_ns","ended_ns","held","delivery")})
+                        **{k:raw.get(k) for k in ("thread","turn","archived","skill","evidence","started_ns","ended_ns","held","delivery","usage_tokens","startup_ns")})
         except Exception as exc:
             # A failed or uncertain provider operation is never sent twice.
             return dict(node,started=start,ended=time.perf_counter_ns(),outcome="unconfirmed",error=type(exc).__name__)

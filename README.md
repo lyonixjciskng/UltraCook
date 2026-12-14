@@ -63,10 +63,10 @@ The [`/ultracook` skill](skills/ultracook/SKILL.md) works with the native subage
 | What you want | Where to start |
 | --- | --- |
 | Use the command in your project | [Install and try it with two native workers](START_HERE.md) |
-| Run a local example without a model account | [Try the Python core](docs/maf12.md) |
+| Run a local example without a model account | [Try the Python core](docs/maf13.md) |
 | Connect a durable queue and completion events | [Persistent Ultra Cook](docs/persistent.md) |
 
-## MAF 12 · One goal, a different mode at each step
+## MAF 13.1 · One goal, a different mode at each step
 
 Ultra Cook now makes a fresh choice before each eligible step. A team can investigate a problem in parallel, a single specialist can draft a fix, and a structured check can catch an omission. The lead keeps the goal and owns the final change.
 
@@ -81,19 +81,19 @@ From a fresh virtual environment in the repository root, try the local example.
 
 ```sh
 python -m pip install .
-python -m maf12
-python -m maf12 --mismatch
+python -m maf13
+python -m maf13 --mismatch
 ```
 
 The last command substitutes a different rule ID while keeping the counts equal. Exit code 2 is expected. Neither example calls a model.
 
-[Connect the stage selector, Freehand and Persistent](docs/maf12.md) · [Agent instructions](AGENTS.md) · [Test cases](tests/test_maf12.py)
+[Connect the stage selector, Freehand and Persistent](docs/maf13.md) · [Agent instructions](AGENTS.md) · [Test cases](tests/test_maf13.py)
 
-[Persistent](src/maf12/board.py) records a step before dispatch. If the reply is lost, the lead can check the original work without sending it twice. The host supplies the selector, workers, isolated execution environment and independent reviewer. The Python package retains the MAF 11 interfaces and all nine [Rust modules](rust/README.md) remain available in the source checkout.
+Version 13.1 tracks **which sources reached each worker**, how many tokens a step used and which requirements are still open. The selector considers quality before cost and keeps missing measurements unknown. [Release notes](CHANGELOG.md) · [API guide](docs/maf13.md) · [Nine Rust modules](rust/README.md)
 
 ## What ships here
 
-Ultra Cook is the portable core of MAF 12, a modular system for Codex. The diagram shows the full workflow. For each step the matrix considers **who should act, what they need to see and how the work will be checked**. It can leave a simple job with the lead or split a larger job across specialists.
+Ultra Cook is the portable core of MAF 13.1, a modular system for Codex. The diagram shows the full workflow. For each step the matrix considers **who should act, what they need to see and how the work will be checked**. It can leave a simple job with the lead or split a larger job across specialists.
 
 [Русский](README.ru.md) · [Twelve milestones](docs/history.md) · [Field notes](docs/field-notes.md) · [Connect a host](docs/host.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
 
@@ -105,13 +105,13 @@ The [memory module](src/maf11/memory.py) records how choices worked out on compa
 
 ## Persistent Ultra Cook
 
-The lead keeps the goal. The matrix picks how to do **one step**. While the worker runs, the lead waits for an event. When the result arrives, the lead checks the evidence and decides what still needs work.
+The lead keeps the goal. The matrix decides how to execute one step. The lead sleeps while the worker runs. A completion event wakes the lead, and Jev recommends whether to continue, recheck, improve or send the result for independent review.
 
 ![Persistent Ultra Cook. The lead reserves a step, waits for a result, verifies it and either continues or requests an independent final review.](docs/persistent.svg)
 
 For example, one worker might compare the number of rules in two catalogs. Another finds that a rule was replaced even though the counts match. The lead keeps the valid count and sends the membership discrepancy back for correction.
 
-**What ships here.** The portable [MAF 12 Board](src/maf12/board.py) records assignments and rechecks results. The diagram shows the maintainer’s **MAF 13.2 host** with event-driven wake-up, coverage tracking and recovery. [See the integration points and limits](docs/persistent.md).
+**What ships here.** The portable [MAF 13.1 Board](src/maf13/board.py) checks which requirements have evidence from accepted steps. The diagram shows the maintainer’s MAF 13.2 host. Event-driven wake-up, Jev and interrupted-read recovery are host integrations. [How to connect them](docs/persistent.md).
 
 ## What the skill does
 

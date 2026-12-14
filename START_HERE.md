@@ -65,7 +65,7 @@ Report the installed path, invocation, workers actually observed, result and any
 
 ### 5. Add only what the task needs
 
-- [Portable Python core](docs/maf12.md) — run the local examples and wire a selector and worker callbacks.
+- [Portable Python core](docs/maf13.md) — run the local examples and wire a selector and worker callbacks.
 - [Persistent Ultra Cook](docs/persistent.md) — connect a real host for durable state, wake events, recovery and independent review.
 - [Compatibility and contributor rules](AGENTS.md) — keep project-specific customization in the host.
 

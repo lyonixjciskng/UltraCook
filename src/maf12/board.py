@@ -73,7 +73,7 @@ class Board:
     def __init__(self,root,owner,start,observe,*,authorize):
         self.authorize=authorize
         self.root,self.owner,self.start,self.observe=root,dict(owner),start,observe
-        self.binding={k:self.owner[k] for k in ("parent","session_id","turn_id","workspace")}
+        self.binding=self._identity()
         need(root.resolve()==root and all(str(UUID(owner[k]))==owner[k] for k in ("session_id","turn_id"))
              and re.fullmatch("[a-f0-9]{32}",owner["parent"]),"unsafe_parent")
         need(root.is_dir() and Path(owner["workspace"]).is_absolute(),"unsafe_workspace")
@@ -87,6 +87,22 @@ class Board:
                 state["revision"]=owner["revision"]
                 if state["mode"]=="finished":state["mode"]="running"
                 atomic(self.file,state)
+
+    def _identity(self):
+        return {k:self.owner[k] for k in ("parent","session_id","turn_id","workspace")}
+
+    def _validate_detail(self,row,result):
+        need(result and result["state"]=="accepted" and result["witness"]==row["witness"]
+             and row["case"]==result["case"] and result.get("binding")==row["binding"]
+             and isinstance(result.get("result"),str)
+             and key_of(result["result"])==result.get("sha256")==row["sha256"],"unverified_result")
+
+    def _validate_finish(self,state):
+        need(state["mode"] in ("running","finished") and state["steps"],"no_active_steps")
+        need(state["steps"][-1]["revision"]==state["revision"],"updated_instructions")
+        need(resolved(state["steps"]),"unfinished_steps")
+        for row in state["steps"]:
+            if row["state"]=="accepted":self._detail(row)
 
     def _load(self):
         state=read(self.file)
@@ -129,13 +145,13 @@ class Board:
     def _detail(self,row):
         if row["state"]!="accepted":return dict(row)
         result=self.observe(row["key"])
-        need(result and result["state"]=="accepted" and result["witness"]==row["witness"]
-             and row["case"]==result["case"] and result.get("binding")==row["binding"]
-             and isinstance(result.get("result"),str)
-             and key_of(result["result"])==result.get("sha256")==row["sha256"],"unverified_result")
+        self._validate_detail(row,result)
         return dict(row,result=result["result"])
 
     def dispatch(self,key,task,check,*,after=(),outputs=(),profile="default",corrects=None):
+        return self._dispatch(key,task,check,after,outputs,profile,corrects)
+
+    def _dispatch(self,key,task,check,after,outputs,profile,corrects,criteria=None):
         need(KEY.fullmatch(key) and key not in {"aux","con","nul","prn"},"invalid_step")
         need(not self.owner["protected"],"protected_parent")
         need(isinstance(profile,str) and KEY.fullmatch(profile),"invalid_profile_alias")
@@ -148,6 +164,8 @@ class Board:
         need(len(outputs)<=16 and all(safe_output(root,f) for f in outputs),"invalid_output")
         need(len(set(after))==len(after)<=12 and all(KEY.fullmatch(dep) for dep in after),"bad_dependencies")
         spec=dict(**self.binding,key=key,task=task,check=check,after=list(after),outputs=list(outputs),profile=profile,corrects=corrects)
+        if criteria is not None:
+            spec["criteria"]=dict(criteria)
         signature=fingerprint(spec)
         idea=key_of(" ".join(task.casefold().split()))
         with task_lock(self.lock):
@@ -174,6 +192,8 @@ class Board:
             row=dict(key=key,idea=idea,goal=task[:250],check=check[:150],signature=signature,
                      binding=fingerprint(spec),state="reserved",revision=state["revision"],
                      after=list(after),outputs=list(outputs),profile=profile,corrects=corrects)
+            if criteria is not None:
+                row["covers"]=sorted(criteria)
             state["steps"].append(row)
             atomic(self.file,state)
             try:self.start(spec)
@@ -194,11 +214,7 @@ class Board:
     def finish(self):
         with task_lock(self.lock):
             state=self._current()
-            need(state["mode"] in ("running","finished") and state["steps"],"no_active_steps")
-            need(state["steps"][-1]["revision"]==state["revision"],"updated_instructions")
-            need(resolved(state["steps"]),"unfinished_steps")
-            for row in state["steps"]:
-                if row["state"]=="accepted":self._detail(row)
+            self._validate_finish(state)
             state["mode"]="finished"
             atomic(self.file,state)
             return state["mode"]

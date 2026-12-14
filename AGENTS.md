@@ -12,12 +12,13 @@ Identify the goal, the input revision, what must stay unchanged, the permitted a
 
 ## First run
 
-Start with [the MAF 12 host guide](docs/maf12.md). The stage API is `maf12.Matrix`. The persistent queue is `maf12.Board`. Existing MAF 11 imports, CLI and the Rust workspace remain supported.
+Start with [the MAF 13.1 host guide](docs/maf13.md). The stage API is `maf13.Matrix`. The persistent queue is `maf13.Board`. The MAF 11 and 12 entry points and the Rust workspace remain supported.
 
 From a clean checkout, use an isolated Python environment compatible with [pyproject.toml](pyproject.toml). Install only when authorized. The Python examples use local callbacks. Their profile names describe routing decisions. They do not prove that a particular model, tool or skill ran.
 
 ```sh
 python -m pip install .
+python -m maf13
 python -m maf12
 python -m maf11 --case repair
 ```
@@ -40,7 +41,7 @@ Use the stage runner when a task has multiple steps. Bind trusted capabilities a
 - Keep the graph and bridge in [src/maf11](src/maf11/graph.py). Native tools are separate Cargo packages. Source their build settings from [the workspace](rust/Cargo.toml). Never commit compiled outputs or host-specific settings.
 - Preserve LF bytes for pinned [AIOPS-100 files](src/aiops100/validation.py). Inspect source changes before updating any digest. Keep English and Russian rule IDs, normative levels, module IDs and references aligned. Use relevant SOP and QRH procedures in the bundled resources for substantial changes.
 - After changes validate both language bundles and run the Python suite. Structural validation alone cannot establish substantive compliance.
-- Run `python -m maf12 --mismatch` after stage changes. The example must stop with exit 2 before handoff.
+- Run `python -m maf13 --mismatch` and `python -m maf12 --mismatch` after stage changes. Both examples must stop with exit 2 before handoff.
 - For graph or bridge changes check clean, repair and timeout. Timeout must stop with exit code 2. For installation changes test collisions, symlinks and dry runs. Document breaking schema or CLI changes and update [the changelog](CHANGELOG.md).
 - For native or bridge changes also run the Cargo workspace tests and Python native checks from [the Rust guide](rust/README.md). A substituted old document must stop before graph review. Report any checks you could not run.
 

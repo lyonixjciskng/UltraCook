@@ -1,9 +1,14 @@
 # Changelog
 
-## Unreleased
+## [13.1.0](https://github.com/lyonixjciskng/UltraCook/releases/tag/v13.1.0) · 2026-12-14
+
+- Ship [MAF 13.1](docs/maf13.md) as `maf13` with stage-specific context windows and a local delivery map. Uncovered inputs return to the lead.
+- Learn from separately assessed assignments and compare cost, retries and elapsed time within the same project and task family. Unknown measurements stay unknown.
+- Bind the Persistent queue to an explicit requirements manifest. Recheck reviewed coverage at finish and reject stale or mismatched results.
+- Recognize `ultracook` alongside `ultra cook` in the team graph. Keep `maf11` and `maf12` for existing hosts.
 
 - Add a project-scoped [Codex skill](skills/ultracook/SKILL.md) and an optional [two-file installer](tools/install_skill.py) with preview and collision checks.
-- Add [agent setup](START_HERE.md) in English and Russian, a native-worker check and the [Persistent Ultra Cook architecture](docs/persistent.md). The portable Python and Rust APIs are unchanged.
+- Add [agent setup](START_HERE.md) in English and Russian, a native-worker check and the [Persistent Ultra Cook architecture](docs/persistent.md). The 13.2 event-driven host shown in the diagram is a separate integration.
 
 ## Ultra Cook · MAF 12 · 12.1.0rc1
 
